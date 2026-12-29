@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* One theme for all three component sets. Change a colour here and it changes everywhere. */
+:root {
+  color-scheme: light;
+  --background: #f5f5f6;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1f3;
+  --secondary-foreground: #18181b;
+  --muted: #f1f1f3;
+  --muted-foreground: #63636b;
+  --accent: #f1f1f3;
+  --accent-foreground: #18181b;
+  --destructive: #c81e1e;
+  --destructive-foreground: #ffffff;
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --warning: #a84f08;
+  --warning-foreground: #ffffff;
+  --info: #1d6fd1;
+  --info-foreground: #ffffff;
+  --border: #e6e6e9;
+  --input: #dadade;
+  --ring: #2563eb;
+  --chart-1: #2563eb;
+  --chart-2: #0f9f8f;
+  --chart-3: #e08a12;
+  --chart-4: #8b5cf6;
+  --chart-5: #db4c80;
+  --radius: 0.75rem;
+  --sidebar: #f5f5f6;
+  --sidebar-foreground: #3f3f46;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e6e6e9;
+  --sidebar-ring: #2563eb;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0f0f11;
+  --foreground: #ededf0;
+  --card: #18181b;
+  --card-foreground: #ededf0;
+  --popover: #1c1c20;
+  --popover-foreground: #ededf0;
+  --primary: #5b8cff;
+  --primary-foreground: #0b1020;
+  --secondary: #26262b;
+  --secondary-foreground: #ededf0;
+  --muted: #232327;
+  --muted-foreground: #a1a1aa;
+  --accent: #26262b;
+  --accent-foreground: #ededf0;
+  --destructive: #f26d6d;
+  --destructive-foreground: #1b0a0a;
+  --success: #4ade80;
+  --success-foreground: #07150c;
+  --warning: #fbbf52;
+  --warning-foreground: #1c1203;
+  --info: #6aa9ff;
+  --info-foreground: #08111f;
+  --border: #2a2a2f;
+  --input: #38383f;
+  --ring: #5b8cff;
+  --chart-1: #5b8cff;
+  --chart-2: #2bbfae;
+  --chart-3: #f0a63a;
+  --chart-4: #a585ff;
+  --chart-5: #f0709e;
+  --sidebar: #0f0f11;
+  --sidebar-foreground: #c4c4cc;
+  --sidebar-primary: #5b8cff;
+  --sidebar-primary-foreground: #0b1020;
+  --sidebar-accent: #1c1c20;
+  --sidebar-accent-foreground: #ededf0;
+  --sidebar-border: #2a2a2f;
+  --sidebar-ring: #5b8cff;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Text people write in markdown: help articles. */
+@layer components {
+  .prose-text {
+    @apply text-[15px] leading-7 text-foreground [overflow-wrap:anywhere];
+  }
+  .prose-text :is(h1, h2, h3) {
+    @apply mt-7 mb-2 font-semibold tracking-tight first:mt-0;
+  }
+  .prose-text h1 {
+    @apply text-xl;
+  }
+  .prose-text h2 {
+    @apply text-lg;
+  }
+  .prose-text p,
+  .prose-text ul,
+  .prose-text ol {
+    @apply my-3;
+  }
+  .prose-text ul {
+    @apply list-disc pl-6;
+  }
+  .prose-text ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-text a {
+    @apply text-primary underline underline-offset-4;
+  }
+  .prose-text code {
+    @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[13px];
+  }
+  .prose-text pre {
+    @apply my-4 overflow-x-auto rounded-xl bg-muted p-4;
+  }
+  .prose-text blockquote {
+    @apply my-4 border-l-2 border-border pl-4 text-muted-foreground;
+  }
+  .prose-text table {
+    @apply my-4 w-full text-sm;
+  }
+  .prose-text :is(th, td) {
+    @apply border-b border-border px-2 py-2 text-left;
+  }
+}
