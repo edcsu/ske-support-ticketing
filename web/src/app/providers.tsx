@@ -11,6 +11,8 @@ function handleSignedOut(error: unknown) {
   if (!(error instanceof ApiError) || error.status !== 401) return;
   if (window.location.pathname === "/login") return;
   const here = window.location.pathname + window.location.search;
+  // A full page load, so nothing from the last person stays in memory.
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   window.location.assign(`/login?next=${encodeURIComponent(here)}`);
 }
 

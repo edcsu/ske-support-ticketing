@@ -17,7 +17,7 @@ import { Switch } from "@/components/ui/switch";
 import { useNames } from "@/hooks/use-names";
 import { api, errorText, get } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
-import { keys } from "@/lib/queries";
+import { keys, useFeature } from "@/lib/queries";
 import type { RuleInfo } from "@/lib/types";
 import { RuleEditor } from "./rule-editor";
 import { actionTexts, conditionText, triggerLabels } from "./rule-text";
@@ -52,7 +52,8 @@ export function AutomationScreen() {
   const client = useQueryClient();
   const { toast } = useToast();
   const nameOf = useNames();
-  const rules = useQuery({ queryKey: keys.rules, queryFn: () => get(api.GET("/api/rules")) });
+  const isOn = useFeature("automation");
+  const rules = useQuery({ queryKey: keys.rules, queryFn: () => get(api.GET("/api/rules")), enabled: isOn === true });
   const [editing, setEditing] = useState<RuleInfo | "new" | null>(null);
   const [history, setHistory] = useState<RuleInfo | null>(null);
   const [deleting, setDeleting] = useState<RuleInfo | null>(null);
@@ -72,6 +73,15 @@ export function AutomationScreen() {
     onSuccess: () => { setDeleting(null); refresh(); },
   });
 
+  if (isOn === false) {
+    return (
+      <Page className="max-w-5xl">
+        <PageHeader title="Automation" />
+        <EmptyState icon={<IconBolt />} title="Automation is switched off" description="An admin can switch it on under Admin, Feature flags." />
+      </Page>
+    );
+  }
+
   if (editing) {
     const nextPosition = Math.max(0, ...(rules.data ?? []).map((r) => r.position)) + 1;
     return <Page className="max-w-4xl"><h1 className="sr-only">Automation</h1><RuleEditor rule={editing === "new" ? null : editing} nextPosition={nextPosition} onDone={() => setEditing(null)} /></Page>;
@@ -87,7 +97,7 @@ export function AutomationScreen() {
         <ul className="grid gap-3">
           {rules.data.map((rule) => (
             <li key={rule.id} className="flex items-start gap-4 rounded-2xl border border-border bg-card p-4 sm:p-5">
-              <Switch className="mt-0.5" checked={rule.isEnabled} disabled={toggle.isPending} aria-label={`${rule.name} is on`} onCheckedChange={(on) => toggle.mutate({ rule, on })} />
+              <Switch className="mt-0.5" checked={toggle.isPending && toggle.variables.rule.id === rule.id ? toggle.variables.on : rule.isEnabled} disabled={toggle.isPending} aria-label={`${rule.name} is on`} onCheckedChange={(on) => toggle.mutate({ rule, on })} />
               <div className="min-w-0 flex-1">
                 <h2 className="font-medium">{rule.name}</h2>
                 <p className="mt-1 text-[13px] leading-5 text-muted-foreground [overflow-wrap:anywhere]">

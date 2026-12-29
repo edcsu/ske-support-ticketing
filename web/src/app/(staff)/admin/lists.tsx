@@ -145,7 +145,7 @@ export function TagsSection() {
       <Dialog open={!!asking} onOpenChange={(o) => !o && setAsking(null)}>
         <DialogContent>
           <DialogHeader><DialogTitle>Remove the tag “{asking}”?</DialogTitle></DialogHeader>
-          <p className="mt-2 text-muted-foreground">It won't be suggested any more. Tickets that already have it keep it.</p>
+          <p className="mt-2 text-muted-foreground">It won&apos;t be suggested any more. Tickets that already have it keep it.</p>
           <FormError>{remove.isError && errorText(remove.error)}</FormError>
           <DialogFooter><Button variant="outline" onClick={() => setAsking(null)}>Keep it</Button><Button variant="destructive" loading={remove.isPending} onClick={() => asking && remove.mutate(asking)}>Remove</Button></DialogFooter>
         </DialogContent>

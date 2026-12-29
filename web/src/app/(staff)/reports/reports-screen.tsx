@@ -7,7 +7,6 @@ import { ExportMenu } from "@/components/app/export-menu";
 import { LoadError, Loading, Page, Panel } from "@/components/app/bits";
 import { StatCard } from "@/components/charts/stat";
 import { Table, type TableColumn } from "@/components/glint/table";
-import { BarChart } from "@/components/overtrue/bar-chart";
 import { DateRangePicker } from "@/components/overtrue/date-range-picker";
 import { PageHeader } from "@/components/overtrue/page-header";
 import { PairedBarChart } from "@/components/overtrue/paired-bar-chart";
@@ -142,7 +141,17 @@ export function ReportsScreen() {
 
           <Panel title="New tickets by channel">
             {data.channels.length ? (
-              <BarChart data={data.channels} xKey="name" yKey="count" variant="solid" className="h-52 w-full aspect-auto" />
+              <ul className="grid gap-3">
+                {data.channels.map((c) => (
+                  <li key={c.name} className="grid grid-cols-[4rem_minmax(0,1fr)_3rem] items-center gap-3 text-[13px]">
+                    <span>{c.name}</span>
+                    <span aria-hidden className="h-3 rounded-full bg-muted">
+                      <span className="block h-full rounded-full bg-chart-1" style={{ width: `${(c.count / Math.max(...data.channels.map((x) => x.count))) * 100}%` }} />
+                    </span>
+                    <span className="text-right font-medium tabular-nums">{c.count}</span>
+                  </li>
+                ))}
+              </ul>
             ) : <p className="text-muted-foreground">Nothing in this stretch.</p>}
           </Panel>
         </div>

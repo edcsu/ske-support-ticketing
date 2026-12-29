@@ -1,5 +1,5 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
+ 
 
 import { useState, type HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";

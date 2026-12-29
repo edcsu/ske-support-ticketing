@@ -1,0 +1,13 @@
+# The front door. It tells the API each visitor's real address, which the rate limits need.
+# Give it a real domain in SITE_ADDRESS and it sorts out HTTPS by itself.
+{$SITE_ADDRESS:http://localhost} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}

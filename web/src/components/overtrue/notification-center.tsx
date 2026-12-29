@@ -568,7 +568,7 @@ function Panel({
       if (fresh) announce(labels.newNotifications(fresh));
     }
     known.current = ids;
-  }, [list]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [list]);  
 
   /* ---- Visible rows ---- */
   type Row = { item: NotificationItem; archived: boolean };
@@ -621,23 +621,6 @@ function Panel({
       list.map((n) => (targets.has(n.id) ? { ...n, read } : n)),
       { type: read ? "read" : "unread", ids },
     );
-  };
-
-  const archive = (item: NotificationItem) => {
-    const index = list.findIndex((n) => n.id === item.id);
-    if (index < 0) return;
-    const position = live.findIndex((row) => row.item.id === item.id);
-    const neighbor = live[position + 1] ?? live[position - 1];
-    if (listRef.current?.contains(document.activeElement)) {
-      if (neighbor) focusRequest.current = neighbor.item.id;
-    }
-    setActive(neighbor?.item.id ?? null);
-    setPending((current) => [...current, { item, index }]);
-    commit(
-      list.filter((n) => n.id !== item.id),
-      { type: "archive", ids: [item.id] },
-    );
-    announce(`${labels.archived}: ${item.title}`);
   };
 
   const undo = (id: string) => {

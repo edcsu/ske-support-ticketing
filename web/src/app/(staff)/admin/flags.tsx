@@ -31,8 +31,9 @@ function useSaveFlag() {
     mutationFn: ({ key, isEnabled, rollout, rules }: FlagDetails) =>
       get(api.PUT("/api/admin/flags/{key}", { params: { path: { key } }, body: { key, isEnabled, rollout, rules } })),
     onSettled: () => {
-      client.invalidateQueries({ queryKey: flagsKey });
       client.invalidateQueries({ queryKey: keys.features });
+      // Waiting here keeps the switch where you put it until the fresh list is in.
+      return client.invalidateQueries({ queryKey: flagsKey });
     },
   });
 }
@@ -87,7 +88,7 @@ export function FlagsSection() {
           {flags.data.map((flag) => (
             <li key={flag.key} className="py-4">
               <div className="flex items-start gap-4">
-                <Switch className="mt-0.5" checked={flag.isEnabled} disabled={save.isPending} aria-label={`${flag.name} is on`}
+                <Switch className="mt-0.5" checked={save.isPending && save.variables.key === flag.key ? save.variables.isEnabled : flag.isEnabled} disabled={save.isPending} aria-label={`${flag.name} is on`}
                   onCheckedChange={(isEnabled) => save.mutate({ ...flag, isEnabled }, { onError: (error) => toast({ title: "Couldn't change it", description: errorText(error), variant: "error" }) })} />
                 <div className="min-w-0 flex-1">
                   <h3 className="text-sm font-medium">{flag.name}</h3>

@@ -826,7 +826,7 @@ export function EventCalendar({
   }, [nowProp]);
   const now = nowProp ?? clock;
   const todayKey = dayKey(now);
-  const today = React.useMemo(() => startOfDay(now), [todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const today = React.useMemo(() => startOfDay(now), [todayKey]);  
 
   /* ---- Controlled and uncontrolled state ---- */
   const [viewState, setViewState] = React.useState<EventCalendarView>(defaultView);
@@ -879,7 +879,7 @@ export function EventCalendar({
     const out: Date[] = [];
     for (let d = range.start; d < range.end; d = addDays(d, 1)) out.push(d);
     return out;
-  }, [rangeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rangeKey]);  
   const shownDays = visibleDays.filter(visible);
   const firstShown = shownDays[0] ?? range.start;
   const lastShown = shownDays[shownDays.length - 1] ?? addDays(range.end, -1);
@@ -889,7 +889,7 @@ export function EventCalendar({
     const lo = dayKey(range.start);
     const hi = dayKey(addDays(range.end, -1));
     return items.filter((item) => item.last >= lo && item.first <= hi).length;
-  }, [items, rangeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [items, rangeKey]);  
 
   React.useEffect(() => {
     rangeCallback.current?.({ start: range.start, end: range.end }, view);
@@ -898,7 +898,7 @@ export function EventCalendar({
       return;
     }
     setAnnouncement(`${titleText}, ${labels.events(rangeCount)}`);
-  }, [rangeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rangeKey]);  
 
   React.useLayoutEffect(() => {
     const direction = slide.current;
@@ -1377,7 +1377,7 @@ function WeekView({
       if (GUTTER + x + colWidth > el.clientWidth) el.scrollLeft = x;
     }
     // Scroll once on mount; later navigation keeps the reader's position.
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);  
 
   React.useEffect(() => {
     if (!draft) return;

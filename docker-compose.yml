@@ -1,0 +1,68 @@
+# Runs the whole thing: docker compose up --build
+# Copy .env.example to .env first and set the passwords.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: supportdesk
+      POSTGRES_DB: supportdesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set it in .env}
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supportdesk"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT:-Production}
+      ConnectionStrings__Database: Host=postgres;Username=supportdesk;Password=${POSTGRES_PASSWORD};Database=supportdesk
+      App__WebUrl: ${WEB_URL:-http://localhost}
+      Seed__AdminEmail: ${ADMIN_EMAIL:?Set it in .env}
+      Seed__AdminPassword: ${ADMIN_PASSWORD:?Set it in .env}
+      Seed__SamplePassword: ${SAMPLE_PASSWORD:-}
+      # Only the containers in this file can reach the API, so visitor addresses from them are safe to believe.
+      TrustedProxies__0: 172.30.77.0/24
+      Email__Host: ${EMAIL_HOST:-mailpit}
+      Email__Port: ${EMAIL_PORT:-1025}
+      # Mailpit has no TLS. Real mail servers do, so set this to true for those.
+      Email__UseTls: ${EMAIL_USE_TLS:-false}
+      Email__User: ${EMAIL_USER:-}
+      Email__Password: ${EMAIL_PASSWORD:-}
+      Email__From: ${EMAIL_FROM:-support@example.com}
+    volumes: [keys:/keys]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-http://localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on: [api, web]
+    restart: unless-stopped
+
+  # Catches emails while you try things out. Read them at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
+
+networks:
+  default:
+    ipam:
+      config: [{ subnet: 172.30.77.0/24 }]
+
+volumes:
+  database:
+  keys:
+  caddy:

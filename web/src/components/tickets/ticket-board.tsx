@@ -91,7 +91,7 @@ export function TicketBoard({ filters }: { filters: TicketQuery }) {
     setMoved((m) => ({ ...m, [id]: to }));
     update.mutate({ ids: [id], status: to }, {
       // By now the lists are fresh, so the card is where the server says.
-      onSettled: () => setMoved(({ [id]: _, ...rest }) => rest),
+      onSettled: () => setMoved((m) => Object.fromEntries(Object.entries(m).filter(([key]) => key !== id))),
     });
   };
 
@@ -104,7 +104,7 @@ export function TicketBoard({ filters }: { filters: TicketQuery }) {
         onMove={(card, from, to) => from !== to && drop(card.id, to as TicketStatus)}
         onCardClick={(card) => router.push(`/tickets/${card.id}`)}
         renderCard={(card) => <CardBody ticket={card.ticket} />}
-        columnWidth={250}
+        columnWidth={208}
         maxHeight="calc(100dvh - 21rem)"
         labels={{ board: "Tickets by status", empty: "No tickets", blocked: "Can't move here" }}
       />

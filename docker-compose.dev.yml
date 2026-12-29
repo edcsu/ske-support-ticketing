@@ -1,0 +1,12 @@
+# Just the parts you need while coding.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: supportdesk, POSTGRES_PASSWORD: supportdesk, POSTGRES_DB: supportdesk }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [dev-database:/var/lib/postgresql/data]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+volumes:
+  dev-database:

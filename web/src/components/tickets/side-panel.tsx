@@ -149,7 +149,7 @@ export function SidePanel({ ticket }: { ticket: TicketDetails }) {
             { id: "category", label: "Category", value: ticket.category },
             { id: "channel", label: "Channel", value: <ChannelLabel channel={ticket.channel} /> },
             { id: "created", label: "Created", value: formatDateTime(ticket.createdAtUtc) },
-            { id: "due", label: "Due", value: ticket.pausedAtUtc ? "Clock is paused" : formatDateTime(ticket.dueAtUtc) },
+            { id: "due", label: "Due", value: ticket.pausedAtUtc && !ticket.resolvedAtUtc ? "Clock is paused" : formatDateTime(ticket.dueAtUtc) },
             { id: "first", label: "First reply", value: ticket.firstReplyAtUtc ? formatDateTime(ticket.firstReplyAtUtc) : "Not yet" },
             ...(ticket.resolvedAtUtc ? [{ id: "resolved", label: "Resolved", value: formatDateTime(ticket.resolvedAtUtc) }] : []),
           ]}
