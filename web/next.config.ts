@@ -6,6 +6,7 @@ const apiUrl = process.env.API_URL ?? "http://localhost:5080";
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {

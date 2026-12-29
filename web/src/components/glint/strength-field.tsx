@@ -84,7 +84,7 @@ export function StrengthField({
             placeholder={placeholder}
             autoComplete="new-password"
             aria-describedby={`${id}-meter`}
-            className="h-10 w-full rounded-lg border border-border bg-background pl-3 pr-10 text-sm text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-ring focus:ring-[3px] focus:ring-ring/30"
+            className="h-10 w-full rounded-lg border border-border bg-card pl-3 pr-10 text-sm text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-ring focus:ring-[3px] focus:ring-ring/30"
           />
           <button
             type="button"

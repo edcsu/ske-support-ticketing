@@ -293,7 +293,7 @@ export function Select({
           onKeyDown={onKeyDown}
           onBlur={() => setOpen(false)}
           className={cn(
-            "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-left text-sm shadow-xs outline-none",
+            "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 text-left text-sm shadow-xs outline-none",
             "transition-[border-color,box-shadow] duration-200 hover:border-ring/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
             open && "border-ring/60 ring-[3px] ring-ring/20",
           )}

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { IconAdjustmentsHorizontal, IconChevronDown, IconSearch, IconX } from "@tabler/icons-react";
+import { useState, type ReactNode } from "react";
+import { IconAdjustmentsHorizontal, IconChevronDown, IconX } from "@tabler/icons-react";
+import { SearchField } from "@/components/app/search-field";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "@/components/glint/dropdown-menu";
 import { DateRangePicker, formatDateRange } from "@/components/overtrue/date-range-picker";
 import { fromDateKey, toDateKey } from "@/lib/format";
@@ -50,38 +51,6 @@ function PickMany({ label, options, chosen, onChange }: {
   );
 }
 
-/** Waits until you stop typing before it searches. */
-function SearchText({ value, onChange }: { value: string; onChange: (text: string) => void }) {
-  const [text, setText] = useState(value);
-  const [seen, setSeen] = useState(value);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  // The address changed from outside, like the back button or a saved view.
-  if (value !== seen) {
-    setSeen(value);
-    if (value !== text.trim()) setText(value);
-  }
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const type = (next: string) => {
-    setText(next);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => onChange(next.trim()), 300);
-  };
-  return (
-    <label className="flex h-9 min-w-40 flex-1 items-center gap-2 rounded-full bg-muted px-3.5 focus-within:ring-[3px] focus-within:ring-ring/30">
-      <IconSearch className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-      <span className="sr-only">Search tickets</span>
-      <input
-        type="search"
-        value={text}
-        onChange={(e) => type(e.target.value)}
-        placeholder="Search tickets"
-        className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
-      />
-    </label>
-  );
-}
-
 /** The search box and filter pills. `start` sits before the search box, on the same line. */
 export function FilterBar({ params, change, start }: { params: URLSearchParams; change: Change; start?: ReactNode }) {
   const { data: staff = [] } = useStaff();
@@ -115,7 +84,7 @@ export function FilterBar({ params, change, start }: { params: URLSearchParams; 
     <div className="flex min-w-0 flex-wrap items-center gap-2">
       <div className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-2", start && "basis-full")}>
         {start}
-        <SearchText value={params.get("q") ?? ""} onChange={(q) => change((p) => (q ? p.set("q", q) : p.delete("q")))} />
+        <SearchField label="Search tickets" value={params.get("q") ?? ""} onChange={(q) => change((p) => (q ? p.set("q", q) : p.delete("q")))} />
       </div>
       <div className="flex min-w-0 flex-wrap items-center gap-2">
       {pick("status", "Status", statuses.map((s) => ({ value: s, label: <StatusBadge status={s} /> })))}

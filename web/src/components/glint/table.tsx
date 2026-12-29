@@ -62,7 +62,7 @@ function Check({ checked, indeterminate, onChange, label }: { checked: boolean; 
         checked={checked}
         onChange={onChange}
         className={cn(
-          "ui-tbl-cbx peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[5px] border border-input bg-background outline-none",
+          "ui-tbl-cbx peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[5px] border border-input bg-card outline-none",
           "transition-[background-color,border-color,scale] duration-200 hover:border-primary/60 active:scale-90",
           "checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary focus-visible:ring-[3px] focus-visible:ring-ring/50",
         )}

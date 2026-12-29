@@ -62,9 +62,9 @@ const GoogleMark = () => (
 );
 
 const inputCls = cn(
-  "peer h-11 w-full rounded-xl border border-input bg-background/60 pl-10 text-sm text-foreground shadow-xs outline-none",
+  "peer h-11 w-full rounded-xl border border-input bg-card pl-10 text-sm text-foreground shadow-xs outline-none",
   "placeholder:text-muted-foreground/70 transition-[border-color,box-shadow,background-color] duration-200",
-  "hover:border-foreground/20 focus:border-ring focus:bg-background focus:ring-[3px] focus:ring-ring/25",
+  "hover:border-foreground/20 focus:border-ring focus:bg-card focus:ring-[3px] focus:ring-ring/25",
   "aria-invalid:border-destructive aria-invalid:focus:ring-destructive/25 disabled:opacity-60",
 );
 
@@ -304,7 +304,7 @@ export function LoginForm({
                     type="checkbox"
                     checked={remember}
                     onChange={(e) => setRemember(e.target.checked)}
-                    className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[5px] border border-input bg-background outline-none transition-colors duration-200 checked:border-primary checked:bg-primary focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[5px] border border-input bg-card outline-none transition-colors duration-200 checked:border-primary checked:bg-primary focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   />
                   <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none relative size-3 scale-50 text-primary-foreground opacity-0 transition-[opacity,scale] duration-200 peer-checked:scale-100 peer-checked:opacity-100">
                     <path d="M4.5 12.5l5 5L19.5 7" />

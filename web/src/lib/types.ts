@@ -21,7 +21,11 @@ export type SlaInfo = Schemas["SlaInfo"];
 export type CategoryInfo = Schemas["CategoryInfo"];
 export type UpdateTickets = Schemas["UpdateTicketsCommand"];
 export type DocumentInfo = Schemas["DocumentInfo"];
-export type AuditEntry = Schemas["AuditEntry"];
+/** The old and new values can be anything, which the generated type can't say. */
+export type AuditEntry = Omit<Schemas["AuditEntry"], "oldValues" | "newValues"> & {
+  oldValues: Record<string, unknown>;
+  newValues: Record<string, unknown>;
+};
 export type CustomerRow = Schemas["CustomerRow"];
 
 export type Dashboard = Schemas["Dashboard"];

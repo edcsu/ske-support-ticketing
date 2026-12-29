@@ -43,7 +43,7 @@ export function Checkbox({ label, description, indeterminate = false, className,
         type="checkbox"
         aria-describedby={description ? `${inputId}-d` : undefined}
         className={cn(
-          "ui-cbx peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[6px] border border-input bg-background shadow-xs outline-none",
+          "ui-cbx peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[6px] border border-input bg-card shadow-xs outline-none",
           "transition-[background-color,border-color,box-shadow] duration-200 hover:border-primary/60",
           "checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary",
           "focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",

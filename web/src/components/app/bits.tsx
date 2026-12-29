@@ -80,7 +80,7 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
     <textarea
       {...props}
       className={cn(
-        "min-h-24 w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm leading-6 outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground hover:border-foreground/25 focus:border-ring focus:ring-[3px] focus:ring-ring/25 aria-invalid:border-destructive",
+        "min-h-24 w-full rounded-xl border border-input bg-card px-3 py-2.5 text-sm leading-6 outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground hover:border-foreground/25 focus:border-ring focus:ring-[3px] focus:ring-ring/25 aria-invalid:border-destructive",
         className,
       )}
     />

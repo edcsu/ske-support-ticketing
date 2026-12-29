@@ -46,7 +46,7 @@ export function Input({ size = "md", startIcon, endIcon, error, className, id, d
       <div
         data-invalid={invalid || undefined}
         className={cn(
-          "ui-input group/input relative flex items-center gap-2 border border-input bg-background px-(--px) text-foreground shadow-xs",
+          "ui-input group/input relative flex items-center gap-2 border border-input bg-card px-(--px) text-foreground shadow-xs",
           "transition-[border-color,box-shadow,background-color] duration-200 hover:border-foreground/25",
           "focus-within:border-ring focus-within:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_25%,transparent)]",
           "data-invalid:border-destructive/70 data-invalid:focus-within:border-destructive data-invalid:focus-within:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive)_22%,transparent)]",
