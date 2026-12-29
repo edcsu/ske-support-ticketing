@@ -24,10 +24,10 @@ public static class AppClaims
     public const string CustomerId = "customer_id";
 }
 
-internal sealed class HttpCurrentUser(IHttpContextAccessor accessor) : ICurrentUser
+/// <summary>Reads the person's details from their sign-in cookie.</summary>
+public class ClaimsUser(Func<ClaimsPrincipal?> read) : ICurrentUser
 {
-    private ClaimsPrincipal? Principal =>
-        accessor.HttpContext?.User is { Identity.IsAuthenticated: true } user ? user : null;
+    private ClaimsPrincipal? Principal => read() is { Identity.IsAuthenticated: true } user ? user : null;
 
     public Guid? Id => ReadGuid(ClaimTypes.NameIdentifier);
     public string? Name => Principal?.FindFirstValue(ClaimTypes.Name);
@@ -39,3 +39,5 @@ internal sealed class HttpCurrentUser(IHttpContextAccessor accessor) : ICurrentU
     private Guid? ReadGuid(string claim) =>
         Guid.TryParse(Principal?.FindFirstValue(claim), out var id) ? id : null;
 }
+
+internal sealed class HttpCurrentUser(IHttpContextAccessor accessor) : ClaimsUser(() => accessor.HttpContext?.User);

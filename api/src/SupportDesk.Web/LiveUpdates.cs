@@ -12,7 +12,7 @@ namespace SupportDesk.Web;
 /// details, so the normal access checks always apply.
 /// </summary>
 [Authorize]
-public sealed class LiveHub(ICurrentUser user, ISender sender) : Hub
+public sealed class LiveHub(ISender sender) : Hub
 {
     public const string Path = "/api/live";
     public const string Staff = "staff";
@@ -22,6 +22,8 @@ public sealed class LiveHub(ICurrentUser user, ISender sender) : Hub
 
     public override async Task OnConnectedAsync()
     {
+        // The usual ICurrentUser isn't reliable here, because a connection can outlive its first request.
+        ICurrentUser user = new ClaimsUser(() => Context.User);
         if (user.Id is { } id) await Join(Person(id));
         if (user.IsStaff) await Join(Staff);
         if (user.CustomerId is { } customer)

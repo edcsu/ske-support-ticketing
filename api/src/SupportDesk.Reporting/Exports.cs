@@ -10,7 +10,7 @@ using SpreadCheetah.Worksheets;
 
 namespace SupportDesk.Reporting;
 
-public enum ExportFormat { Pdf, Xlsx, Csv }
+internal enum ExportFormat { Pdf, Xlsx, Csv }
 
 /// <param name="Width">How wide the column is, compared with the others.</param>
 internal record ExportColumn(string Title, int Width);

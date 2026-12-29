@@ -22,6 +22,7 @@ using SupportDesk.Web;
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
 var config = builder.Configuration;
+builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
 
 // Audit goes first, because the others write to its table.
 IModule[] modules =

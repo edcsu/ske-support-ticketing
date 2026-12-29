@@ -17,4 +17,9 @@
     <Project Path="src/SupportDesk.Users/SupportDesk.Users.csproj" />
     <Project Path="src/SupportDesk.Web/SupportDesk.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SupportDesk.Api.Tests/SupportDesk.Api.Tests.csproj" />
+    <Project Path="tests/SupportDesk.Architecture.Tests/SupportDesk.Architecture.Tests.csproj" />
+    <Project Path="tests/SupportDesk.Unit.Tests/SupportDesk.Unit.Tests.csproj" />
+  </Folder>
 </Solution>

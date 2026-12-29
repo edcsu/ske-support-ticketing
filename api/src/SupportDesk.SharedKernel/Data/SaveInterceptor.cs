@@ -65,6 +65,12 @@ public sealed class SaveInterceptor(ICurrentUser user, TimeProvider clock) : Sav
             foreach (var e in source.Events) db.Add(OutboxMessage.From(e, now));
             source.ClearEvents();
         }
+        // Events queued by hand get the same time as the rest of the save.
+        foreach (var message in db.ChangeTracker.Entries<OutboxMessage>().Where(x => x.State == EntityState.Added))
+        {
+            message.Property(x => x.OccurredAtUtc).CurrentValue = now;
+            message.Property(x => x.NextTryAtUtc).CurrentValue = now;
+        }
     }
 
     private AuditTrail? BuildTrail(EntityEntry<IAuditable> entry, DateTime now)

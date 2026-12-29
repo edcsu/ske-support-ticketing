@@ -38,7 +38,7 @@ public sealed class RunAllPublisher : INotificationPublisher
     }
 }
 
-public sealed class OutboxProcessor(IServiceScopeFactory scopes, EventTypes types, ILogger<OutboxProcessor> logger)
+public sealed class OutboxProcessor(IServiceScopeFactory scopes, EventTypes types, TimeProvider clock, ILogger<OutboxProcessor> logger)
 {
     public const int MaxAttempts = 10;
     private const int BatchSize = 10;
@@ -49,14 +49,16 @@ public sealed class OutboxProcessor(IServiceScopeFactory scopes, EventTypes type
         await using var scope = scopes.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<PlatformDbContext>();
 
+        // Uses the app's clock throughout, so a database clock that's a little off can't hold messages back.
+        var now = clock.GetUtcNow().UtcDateTime;
         // "skip locked" lets several workers run without grabbing the same message. The lease means a
         // message comes back by itself if the worker that claimed it crashes.
-        var batch = await db.Messages.FromSqlRaw($"""
-            update outbox.messages set locked_until_utc = now() + interval '1 minute', attempts = attempts + 1
+        var batch = await db.Messages.FromSql($"""
+            update outbox.messages set locked_until_utc = {now.AddMinutes(1)}, attempts = attempts + 1
             where id in (
                 select id from outbox.messages
                 where processed_at_utc is null and parked_at_utc is null
-                  and next_try_at_utc <= now() and (locked_until_utc is null or locked_until_utc < now())
+                  and next_try_at_utc <= {now} and (locked_until_utc is null or locked_until_utc < {now})
                 order by occurred_at_utc
                 limit {BatchSize} for update skip locked)
             returning *
@@ -82,7 +84,7 @@ public sealed class OutboxProcessor(IServiceScopeFactory scopes, EventTypes type
 
         await using var saveScope = scopes.CreateAsyncScope();
         var row = saveScope.ServiceProvider.GetRequiredService<PlatformDbContext>().Messages.Where(x => x.Id == message.Id);
-        var now = DateTime.UtcNow;
+        var now = clock.GetUtcNow().UtcDateTime;
         if (error is null)
         {
             await row.ExecuteUpdateAsync(s => s.SetProperty(x => x.ProcessedAtUtc, now).SetProperty(x => x.LockedUntilUtc, (DateTime?)null).SetProperty(x => x.LastError, (string?)null), ct);
