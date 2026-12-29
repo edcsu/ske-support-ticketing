@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <PackageReference Include="NetEscapades.AspNetCore.SecurityHeaders" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SupportDesk.SharedKernel/SupportDesk.SharedKernel.csproj" />
+    <ProjectReference Include="../SupportDesk.Users/SupportDesk.Users.csproj" />
+    <ProjectReference Include="../SupportDesk.Audit/SupportDesk.Audit.csproj" />
+    <ProjectReference Include="../SupportDesk.FeatureFlags/SupportDesk.FeatureFlags.csproj" />
+    <ProjectReference Include="../SupportDesk.Tickets/SupportDesk.Tickets.csproj" />
+    <ProjectReference Include="../SupportDesk.Documents/SupportDesk.Documents.csproj" />
+    <ProjectReference Include="../SupportDesk.Reporting/SupportDesk.Reporting.csproj" />
+    <ProjectReference Include="../SupportDesk.Notifications/SupportDesk.Notifications.csproj" />
+    <ProjectReference Include="../SupportDesk.KnowledgeBase/SupportDesk.KnowledgeBase.csproj" />
+    <ProjectReference Include="../SupportDesk.Automation/SupportDesk.Automation.csproj" />
+    <ProjectReference Include="../SupportDesk.Feedback/SupportDesk.Feedback.csproj" />
+    <ProjectReference Include="../SupportDesk.Notifications.Contracts/SupportDesk.Notifications.Contracts.csproj" />
+    <ProjectReference Include="../SupportDesk.Tickets.Contracts/SupportDesk.Tickets.Contracts.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+node_modules/
+.next/
+out/
+.env
+.env.local
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+keys/

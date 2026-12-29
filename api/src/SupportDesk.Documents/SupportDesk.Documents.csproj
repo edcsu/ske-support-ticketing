@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="NetEscapades.AspNetCore.SecurityHeaders" />
+    <InternalsVisibleTo Include="SupportDesk.Unit.Tests" />
+    <InternalsVisibleTo Include="SupportDesk.Api.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SupportDesk.SharedKernel/SupportDesk.SharedKernel.csproj" />
+    <ProjectReference Include="../SupportDesk.Tickets.Contracts/SupportDesk.Tickets.Contracts.csproj" />
+  </ItemGroup>
+</Project>
