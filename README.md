@@ -26,7 +26,7 @@ dotnet run --project api/src/SupportDesk.Web     # http://localhost:5080
 cd web && npm install && npm run dev             # http://localhost:3000
 ```
 
-The tables and sample data are made on the first start. API docs are at http://localhost:5080/scalar.
+The tables and sample data are made on the first start. It logs a few "Failed executing DbCommand" lines while it looks for tables that aren't there yet. That's normal. API docs are at http://localhost:5080/scalar.
 
 Everyone's password is `support-desk-dev`:
 

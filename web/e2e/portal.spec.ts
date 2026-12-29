@@ -39,3 +39,10 @@ test("customers only see what's theirs", async ({ as }) => {
   await hannah.goto("/tickets");
   await expect(hannah).toHaveURL(/\/portal/);
 });
+
+test("a wrong address shows the not found page", async ({ as }) => {
+  const page = await as("hannah.weiss");
+  const answer = await page.goto("/portal/no-such-page");
+  expect(answer?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "This page doesn't exist" })).toBeVisible();
+});
