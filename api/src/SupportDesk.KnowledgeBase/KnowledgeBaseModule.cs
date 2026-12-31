@@ -154,7 +154,7 @@ public sealed class KnowledgeBaseModule : IModule
 
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
-        var staff = app.MapGroup("/api/articles").WithTags("Knowledge base").RequireAuthorization(Policies.Staff).RequireFeature(Feature.KnowledgeBase);
+        var staff = app.MapGroup("/articles").WithTags("Knowledge base").RequireAuthorization(Policies.Staff).RequireFeature(Feature.KnowledgeBase);
         staff.MapGet("", (string? q, ISender sender, CancellationToken ct) => sender.Send(new SearchArticlesQuery(q, false), ct));
         staff.MapGet("/{id:guid}", async (Guid id, ISender sender, CancellationToken ct) =>
             (await sender.Send(new GetArticleQuery(id, null, false), ct)).ToApi()).Produces<ArticleDetails>();
@@ -170,7 +170,7 @@ public sealed class KnowledgeBaseModule : IModule
             return Results.NoContent();
         }).RequireAuthorization(Policies.Manager).Produces(204);
 
-        var portal = app.MapGroup("/api/portal/help").WithTags("Portal").RequireAuthorization(Policies.Customer)
+        var portal = app.MapGroup("/portal/help").WithTags("Portal").RequireAuthorization(Policies.Customer)
             .RequireFeature(Feature.Portal).RequireFeature(Feature.KnowledgeBase);
         portal.MapGet("", (string? q, ISender sender, CancellationToken ct) => sender.Send(new SearchArticlesQuery(q, true), ct));
         portal.MapGet("/suggest", (string? q, ISender sender, CancellationToken ct) => sender.Send(new SearchArticlesQuery(q, true, AnyWord: true, Take: 3), ct));

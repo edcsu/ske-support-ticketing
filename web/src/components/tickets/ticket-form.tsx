@@ -62,12 +62,12 @@ export function TicketForm({ ticket }: { ticket?: TicketDetails }) {
     };
     try {
       if (ticket) {
-        await get(api.PUT("/api/tickets/{id}", { params: { path: { id: ticket.id } }, body: { ...body, id: ticket.id, version: ticket.version } }));
+        await get(api.PUT("/api/v1/tickets/{id}", { params: { path: { id: ticket.id } }, body: { ...body, id: ticket.id, version: ticket.version } }));
         await refresh();
         router.push(`/tickets/${ticket.id}`);
         return;
       }
-      const made = await get(api.POST("/api/tickets", { body }));
+      const made = await get(api.POST("/api/v1/tickets", { body }));
       // The ticket is saved by now, so a file that fails shouldn't lose it.
       const sent = await Promise.allSettled(files.filter((f) => f.file).map((f) => uploadFile(made.id, f.file!, false)));
       const failed = sent.filter((r) => r.status === "rejected").length;

@@ -80,7 +80,7 @@ export function TicketsScreen() {
             <ExportMenu name="tickets" url={(format) => {
               const q = toQueryString(view === "list" ? listQuery : filters);
               q.set("format", format);
-              return `/api/tickets/export?${q}`;
+              return `/api/v1/tickets/export?${q}`;
             }} />
           </>
         }

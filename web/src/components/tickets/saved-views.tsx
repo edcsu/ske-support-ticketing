@@ -25,7 +25,7 @@ export function SavedViews({ query, open: openView }: { query: string; open: (qu
   const refresh = () => client.invalidateQueries({ queryKey: keys.lookups });
 
   const add = useMutation({
-    mutationFn: () => get(api.POST("/api/tickets/views", { body: { name: name.trim(), query, isShared } })),
+    mutationFn: () => get(api.POST("/api/v1/tickets/views", { body: { name: name.trim(), query, isShared } })),
     onSuccess: () => {
       toast({ title: "View saved", variant: "success" });
       setAdding(false);
@@ -34,7 +34,7 @@ export function SavedViews({ query, open: openView }: { query: string; open: (qu
     },
   });
   const remove = useMutation({
-    mutationFn: (id: string) => get(api.DELETE("/api/tickets/views/{id}", { params: { path: { id } } })),
+    mutationFn: (id: string) => get(api.DELETE("/api/v1/tickets/views/{id}", { params: { path: { id } } })),
     onSuccess: refresh,
     onError: (error) => toast({ title: "Couldn't delete", description: errorText(error), variant: "error" }),
   });

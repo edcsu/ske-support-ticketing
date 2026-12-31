@@ -36,7 +36,7 @@ test("a ticket's whole life, from staff and customer side", async ({ as }) => {
   await staff.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
   await staff.mouse.down();
   await staff.mouse.move(to.x + to.width / 2, to.y + 90, { steps: 12 });
-  const saved = staff.waitForResponse((r) => r.request().method() === "PATCH" && r.url().endsWith("/api/tickets"));
+  const saved = staff.waitForResponse((r) => r.request().method() === "PATCH" && r.url().endsWith("/api/v1/tickets"));
   await staff.mouse.up();
   expect((await saved).ok()).toBeTruthy();
   await expect(board.getByRole("group", { name: "Open" }).getByText(subject)).toBeVisible();

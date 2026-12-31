@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 export function PortalTickets() {
   const router = useRouter();
   const params = useSearchParams();
-  const { data: profile } = useQuery({ queryKey: [...keys.portal, "me"], queryFn: () => get(api.GET("/api/portal/me")) });
+  const { data: profile } = useQuery({ queryKey: [...keys.portal, "me"], queryFn: () => get(api.GET("/api/v1/portal/me")) });
   const isLead = !!profile?.isCompanyLead;
   const wholeCompany = isLead && params.get("view") === "company";
   const openOnly = params.get("open") === "1";
@@ -28,7 +28,7 @@ export function PortalTickets() {
   const page = Math.max(1, Number(params.get("page")) || 1);
   const tickets = useQuery({
     queryKey: [...keys.portal, "tickets", { wholeCompany, openOnly, q, page }],
-    queryFn: () => get(api.GET("/api/portal/tickets", { params: { query: { wholeCompany, openOnly, q: q || undefined, page } } })),
+    queryFn: () => get(api.GET("/api/v1/portal/tickets", { params: { query: { wholeCompany, openOnly, q: q || undefined, page } } })),
     placeholderData: keepPreviousData,
     refetchInterval: 60_000,
     enabled: !!profile,

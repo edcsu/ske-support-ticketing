@@ -67,7 +67,7 @@ export function DashboardScreen() {
   const { data: me } = useMe();
   const { data, error, isPending, refetch } = useQuery({
     queryKey: keys.dashboard,
-    queryFn: () => get(api.GET("/api/dashboard")),
+    queryFn: () => get(api.GET("/api/v1/dashboard")),
     refetchInterval: 60_000,
   });
   // Paused ones can't run late, so the nearest deadline comes from New and Open only.

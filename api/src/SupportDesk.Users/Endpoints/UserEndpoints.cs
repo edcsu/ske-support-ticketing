@@ -16,7 +16,7 @@ internal static class UserEndpoints
 {
     public static void Map(IEndpointRouteBuilder app)
     {
-        var auth = app.MapGroup("/api/auth").WithTags("Sign-in");
+        var auth = app.MapGroup("/auth").WithTags("Sign-in");
 
         auth.MapPost("/sign-in", async (SignInCommand body, ISender sender, SignInLimiter limiter, HttpContext http, CancellationToken ct) =>
             {
@@ -43,11 +43,11 @@ internal static class UserEndpoints
         auth.MapPut("/me", async (UpdateProfileCommand body, ISender sender, CancellationToken ct) =>
             (await sender.Send(body, ct)).ToApi()).Produces<Me>();
 
-        var staff = app.MapGroup("/api/staff").WithTags("People").RequireAuthorization(Policies.Staff);
+        var staff = app.MapGroup("/staff").WithTags("People").RequireAuthorization(Policies.Staff);
         staff.MapGet("", (ISender sender, CancellationToken ct) => sender.Send(new GetStaffQuery(), ct));
         staff.MapGet("/teams", (ISender sender, CancellationToken ct) => sender.Send(new GetTeamsQuery(), ct));
 
-        var admin = app.MapGroup("/api/admin").WithTags("Admin: people").RequireAuthorization(Policies.Admin);
+        var admin = app.MapGroup("/admin").WithTags("Admin: people").RequireAuthorization(Policies.Admin);
         admin.MapPost("/staff", async (SaveStaffCommand body, ISender sender, CancellationToken ct) =>
             (await sender.Send(body with { Id = null }, ct)).ToApi()).Produces<SavedStaff>();
         admin.MapPut("/staff/{id:guid}", async (Guid id, SaveStaffCommand body, ISender sender, CancellationToken ct) =>

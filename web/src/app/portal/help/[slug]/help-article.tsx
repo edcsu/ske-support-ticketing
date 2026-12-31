@@ -12,7 +12,7 @@ import { keys } from "@/lib/queries";
 export function HelpArticle({ slug }: { slug: string }) {
   const article = useQuery({
     queryKey: [...keys.portal, "article", slug],
-    queryFn: () => get(api.GET("/api/portal/help/{slug}", { params: { path: { slug } } })),
+    queryFn: () => get(api.GET("/api/v1/portal/help/{slug}", { params: { path: { slug } } })),
   });
   return (
     <Page className="max-w-3xl">

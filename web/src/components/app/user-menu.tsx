@@ -16,7 +16,7 @@ export function useSignOut() {
   const client = useQueryClient();
   const router = useRouter();
   return async () => {
-    await get(api.POST("/api/auth/sign-out")).catch(() => {});
+    await get(api.POST("/api/v1/auth/sign-out")).catch(() => {});
     router.replace("/login");
     client.clear();
   };

@@ -21,7 +21,7 @@ export function SetupAccount({ userId, token }: { userId: string; token: string 
   const [password, setPassword] = useState("");
   const [problem, setProblem] = useState("");
   const save = useMutation({
-    mutationFn: () => get(api.POST("/api/auth/setup", { body: { userId, token, password } })),
+    mutationFn: () => get(api.POST("/api/v1/auth/setup", { body: { userId, token, password } })),
     onError: (error) => setProblem(errorText(error)),
   });
 

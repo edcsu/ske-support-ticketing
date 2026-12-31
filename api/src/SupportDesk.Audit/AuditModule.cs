@@ -65,11 +65,11 @@ public sealed class AuditModule : IModule
 
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
-        app.MapGet("/api/tickets/{id:guid}/activity", (Guid id, int? page, ISender sender, CancellationToken ct) =>
+        app.MapGet("/tickets/{id:guid}/activity", (Guid id, int? page, ISender sender, CancellationToken ct) =>
                 sender.Send(new ListAuditQuery("Ticket", id.ToString(), null, null, null, page), ct))
             .WithTags("Tickets").RequireAuthorization(Policies.Staff);
 
-        var admin = app.MapGroup("/api/admin").WithTags("Admin: audit").RequireAuthorization(Policies.Admin);
+        var admin = app.MapGroup("/admin").WithTags("Admin: audit").RequireAuthorization(Policies.Admin);
         admin.MapGet("/audit", ([AsParameters] ListAuditQuery query, ISender sender, CancellationToken ct) => sender.Send(query, ct));
 
         admin.MapGet("/outbox", async Task<PendingMessages> (PlatformDbContext db, CancellationToken ct) => new PendingMessages(

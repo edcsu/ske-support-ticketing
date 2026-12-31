@@ -81,6 +81,18 @@ Some things to know:
 - The Closed column on the board shows the newest 50.
 - PDFs stop at 2,000 rows. They don't show Chinese, Japanese or Korean letters. Excel and CSV do.
 
+## Versions
+
+Every address starts with `/api/v1`, like `/api/v1/tickets`. Only live updates (`/api/live`) and `/health` have no version. Replies list the versions you can use in an `api-supported-versions` header.
+
+To change an endpoint without breaking the people who use it:
+
+1. In `Program.cs`, change `.HasApiVersion(1)` to `.HasApiVersion(1).HasApiVersion(2)`. Every endpoint now works under both.
+2. Add `.MapToApiVersion(1)` to the old endpoint.
+3. Add the new one next to it, with the same address and `.MapToApiVersion(2)`.
+
+The docs page then lists both versions.
+
 ## Putting it online
 
 - Set `SITE_ADDRESS` and `WEB_URL` in `.env`. Caddy gets the HTTPS certificate.

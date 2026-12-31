@@ -38,11 +38,11 @@ export function AlertsBell() {
   const [open, setOpen] = useState(false);
   const { data } = useQuery({
     queryKey: keys.alerts,
-    queryFn: () => get(api.GET("/api/notifications")),
+    queryFn: () => get(api.GET("/api/v1/notifications")),
     refetchInterval: 60_000,
   });
   const markRead = useMutation({
-    mutationFn: (ids: string[] | null) => get(api.POST("/api/notifications/read", { body: { ids } })),
+    mutationFn: (ids: string[] | null) => get(api.POST("/api/v1/notifications/read", { body: { ids } })),
     onSettled: () => client.invalidateQueries({ queryKey: keys.alerts }),
   });
 

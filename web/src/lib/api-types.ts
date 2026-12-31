@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/api/tickets/{id}/activity": {
+    "/api/v1/tickets/{id}/activity": {
         parameters: {
             query?: never;
             header?: never;
@@ -43,7 +43,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/features": {
+    "/api/v1/features": {
         parameters: {
             query?: never;
             header?: never;
@@ -78,7 +78,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/{id}/rating": {
+    "/api/v1/tickets/{id}/rating": {
         parameters: {
             query?: never;
             header?: never;
@@ -115,7 +115,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/portal/tickets/{id}/rating": {
+    "/api/v1/portal/tickets/{id}/rating": {
         parameters: {
             query?: never;
             header?: never;
@@ -154,7 +154,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/dashboard": {
+    "/api/v1/dashboard": {
         parameters: {
             query?: never;
             header?: never;
@@ -189,7 +189,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/reports": {
+    "/api/v1/reports": {
         parameters: {
             query?: never;
             header?: never;
@@ -227,7 +227,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/reports/{name}/export": {
+    "/api/v1/reports/{name}/export": {
         parameters: {
             query?: never;
             header?: never;
@@ -266,7 +266,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/export": {
+    "/api/v1/tickets/export": {
         parameters: {
             query?: never;
             header?: never;
@@ -316,7 +316,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/audit": {
+    "/api/v1/admin/audit": {
         parameters: {
             query?: never;
             header?: never;
@@ -358,7 +358,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/outbox": {
+    "/api/v1/admin/outbox": {
         parameters: {
             query?: never;
             header?: never;
@@ -393,7 +393,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/outbox/{id}/retry": {
+    "/api/v1/admin/outbox/{id}/retry": {
         parameters: {
             query?: never;
             header?: never;
@@ -428,7 +428,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/flags": {
+    "/api/v1/admin/flags": {
         parameters: {
             query?: never;
             header?: never;
@@ -463,7 +463,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/flags/{key}": {
+    "/api/v1/admin/flags/{key}": {
         parameters: {
             query?: never;
             header?: never;
@@ -502,7 +502,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/auth/sign-in": {
+    "/api/v1/auth/sign-in": {
         parameters: {
             query?: never;
             header?: never;
@@ -541,7 +541,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/auth/setup": {
+    "/api/v1/auth/setup": {
         parameters: {
             query?: never;
             header?: never;
@@ -578,7 +578,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/auth/sign-out": {
+    "/api/v1/auth/sign-out": {
         parameters: {
             query?: never;
             header?: never;
@@ -611,7 +611,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/auth/me": {
+    "/api/v1/auth/me": {
         parameters: {
             query?: never;
             header?: never;
@@ -669,7 +669,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/staff": {
+    "/api/v1/staff": {
         parameters: {
             query?: never;
             header?: never;
@@ -704,7 +704,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/staff/teams": {
+    "/api/v1/staff/teams": {
         parameters: {
             query?: never;
             header?: never;
@@ -739,7 +739,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/staff": {
+    "/api/v1/admin/staff": {
         parameters: {
             query?: never;
             header?: never;
@@ -778,7 +778,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/staff/{id}": {
+    "/api/v1/admin/staff/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -819,7 +819,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/staff/{id}/setup-link": {
+    "/api/v1/admin/staff/{id}/setup-link": {
         parameters: {
             query?: never;
             header?: never;
@@ -856,7 +856,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/teams": {
+    "/api/v1/admin/teams": {
         parameters: {
             query?: never;
             header?: never;
@@ -895,7 +895,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/teams/{id}": {
+    "/api/v1/admin/teams/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -936,7 +936,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets": {
+    "/api/v1/tickets": {
         parameters: {
             query?: never;
             header?: never;
@@ -1035,7 +1035,7 @@ export interface paths {
         };
         trace?: never;
     };
-    "/api/tickets/lookups": {
+    "/api/v1/tickets/lookups": {
         parameters: {
             query?: never;
             header?: never;
@@ -1070,7 +1070,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/{id}": {
+    "/api/v1/tickets/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1130,7 +1130,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/{id}/replies": {
+    "/api/v1/tickets/{id}/replies": {
         parameters: {
             query?: never;
             header?: never;
@@ -1171,7 +1171,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/{id}/watch": {
+    "/api/v1/tickets/{id}/watch": {
         parameters: {
             query?: never;
             header?: never;
@@ -1225,7 +1225,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/{id}/links": {
+    "/api/v1/tickets/{id}/links": {
         parameters: {
             query?: never;
             header?: never;
@@ -1264,7 +1264,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/{id}/links/{otherId}": {
+    "/api/v1/tickets/{id}/links/{otherId}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1300,7 +1300,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/{id}/merge": {
+    "/api/v1/tickets/{id}/merge": {
         parameters: {
             query?: never;
             header?: never;
@@ -1341,7 +1341,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/views": {
+    "/api/v1/tickets/views": {
         parameters: {
             query?: never;
             header?: never;
@@ -1380,7 +1380,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/views/{id}": {
+    "/api/v1/tickets/views/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1415,7 +1415,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/customers": {
+    "/api/v1/customers": {
         parameters: {
             query?: never;
             header?: never;
@@ -1477,7 +1477,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/customers/{id}": {
+    "/api/v1/customers/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1518,7 +1518,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/customers/companies": {
+    "/api/v1/customers/companies": {
         parameters: {
             query?: never;
             header?: never;
@@ -1557,7 +1557,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/customers/{id}/portal-access": {
+    "/api/v1/customers/{id}/portal-access": {
         parameters: {
             query?: never;
             header?: never;
@@ -1613,7 +1613,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/portal/me": {
+    "/api/v1/portal/me": {
         parameters: {
             query?: never;
             header?: never;
@@ -1648,7 +1648,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/portal/categories": {
+    "/api/v1/portal/categories": {
         parameters: {
             query?: never;
             header?: never;
@@ -1683,7 +1683,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/portal/tickets": {
+    "/api/v1/portal/tickets": {
         parameters: {
             query?: never;
             header?: never;
@@ -1746,7 +1746,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/portal/tickets/{id}": {
+    "/api/v1/portal/tickets/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1783,7 +1783,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/portal/tickets/{id}/replies": {
+    "/api/v1/portal/tickets/{id}/replies": {
         parameters: {
             query?: never;
             header?: never;
@@ -1822,7 +1822,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/categories": {
+    "/api/v1/admin/categories": {
         parameters: {
             query?: never;
             header?: never;
@@ -1861,7 +1861,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/categories/{id}": {
+    "/api/v1/admin/categories/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1902,7 +1902,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/sla": {
+    "/api/v1/admin/sla": {
         parameters: {
             query?: never;
             header?: never;
@@ -1939,7 +1939,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/tags/{name}": {
+    "/api/v1/admin/tags/{name}": {
         parameters: {
             query?: never;
             header?: never;
@@ -1974,7 +1974,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/saved-replies": {
+    "/api/v1/admin/saved-replies": {
         parameters: {
             query?: never;
             header?: never;
@@ -2013,7 +2013,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/saved-replies/{id}": {
+    "/api/v1/admin/saved-replies/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2073,7 +2073,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/tickets/{ticketId}/documents": {
+    "/api/v1/tickets/{ticketId}/documents": {
         parameters: {
             query?: never;
             header?: never;
@@ -2139,7 +2139,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/documents/{id}/download": {
+    "/api/v1/documents/{id}/download": {
         parameters: {
             query?: never;
             header?: never;
@@ -2174,7 +2174,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/documents/{id}": {
+    "/api/v1/documents/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2209,7 +2209,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/notifications": {
+    "/api/v1/notifications": {
         parameters: {
             query?: never;
             header?: never;
@@ -2244,7 +2244,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/notifications/read": {
+    "/api/v1/notifications/read": {
         parameters: {
             query?: never;
             header?: never;
@@ -2281,7 +2281,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/notifications/email-choices": {
+    "/api/v1/notifications/email-choices": {
         parameters: {
             query?: never;
             header?: never;
@@ -2337,7 +2337,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/articles": {
+    "/api/v1/articles": {
         parameters: {
             query?: never;
             header?: never;
@@ -2397,7 +2397,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/articles/{id}": {
+    "/api/v1/articles/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2478,7 +2478,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/portal/help": {
+    "/api/v1/portal/help": {
         parameters: {
             query?: never;
             header?: never;
@@ -2515,7 +2515,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/portal/help/suggest": {
+    "/api/v1/portal/help/suggest": {
         parameters: {
             query?: never;
             header?: never;
@@ -2552,7 +2552,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/portal/help/{slug}": {
+    "/api/v1/portal/help/{slug}": {
         parameters: {
             query?: never;
             header?: never;
@@ -2589,7 +2589,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/rules": {
+    "/api/v1/rules": {
         parameters: {
             query?: never;
             header?: never;
@@ -2647,7 +2647,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/rules/{id}/runs": {
+    "/api/v1/rules/{id}/runs": {
         parameters: {
             query?: never;
             header?: never;
@@ -2684,7 +2684,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/rules/{id}": {
+    "/api/v1/rules/{id}": {
         parameters: {
             query?: never;
             header?: never;

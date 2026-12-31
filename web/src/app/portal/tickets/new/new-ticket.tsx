@@ -25,7 +25,7 @@ function Suggestions({ subject }: { subject: string }) {
   }, [subject]);
   const { data = [] } = useQuery({
     queryKey: [...keys.portal, "suggest", q],
-    queryFn: () => get(api.GET("/api/portal/help/suggest", { params: { query: { q } } })),
+    queryFn: () => get(api.GET("/api/v1/portal/help/suggest", { params: { query: { q } } })),
     enabled: q.length > 3,
   });
   if (q.length <= 3 || !data.length) return null;
@@ -52,7 +52,7 @@ export function NewPortalTicket() {
   const client = useQueryClient();
   const { toast } = useToast();
   const hasArticles = useFeature("knowledge-base");
-  const { data: categories = [] } = useQuery({ queryKey: [...keys.portal, "categories"], queryFn: () => get(api.GET("/api/portal/categories")), staleTime: 60_000 });
+  const { data: categories = [] } = useQuery({ queryKey: [...keys.portal, "categories"], queryFn: () => get(api.GET("/api/v1/portal/categories")), staleTime: 60_000 });
   const [form, setForm] = useState({ subject: "", description: "", categoryId: "" });
   const [files, setFiles] = useState<FileUploadItem[]>([]);
   const [missing, setMissing] = useState(false);
@@ -60,7 +60,7 @@ export function NewPortalTicket() {
 
   const send = useMutation({
     mutationFn: async () => {
-      const made = await get(api.POST("/api/portal/tickets", { body: form }));
+      const made = await get(api.POST("/api/v1/portal/tickets", { body: form }));
       const sent = await Promise.allSettled(files.filter((f) => f.file).map((f) => uploadFile(made.id, f.file!, false)));
       return { made, failed: sent.filter((r) => r.status === "rejected").length };
     },

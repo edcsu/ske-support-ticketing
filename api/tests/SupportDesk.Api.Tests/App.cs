@@ -110,7 +110,7 @@ public class App : WebApplicationFactory<Program>, IAsyncLifetime
         var email = $"person{n}@example.com";
         var ids = await UsersModule.AddSampleUsersAsync(Services, Password, [($"Person {n}", email, role, null, customerId)]);
         var client = Browser(app);
-        (await client.PostAsJsonAsync("/api/auth/sign-in", new { email, password = Password, rememberMe = false })).EnsureSuccessStatusCode();
+        (await client.PostAsJsonAsync("/api/v1/auth/sign-in", new { email, password = Password, rememberMe = false })).EnsureSuccessStatusCode();
         return new Person(ids[0], $"Person {n}", email, client);
     }
 
@@ -132,7 +132,7 @@ public class App : WebApplicationFactory<Program>, IAsyncLifetime
 
     public async Task<Guid> TicketAsync(Person staff, Guid customerId, string subject = "Something broke", TicketPriority priority = TicketPriority.Medium, Guid? assignee = null, Guid? team = null)
     {
-        var made = await staff.PostAsync("/api/tickets", new
+        var made = await staff.PostAsync("/api/v1/tickets", new
         {
             subject, description = "Please help.", customerId, categoryId = CategoryId, priority, channel = TicketChannel.Email, assigneeId = assignee, teamId = team, tags = Array.Empty<string>()
         });
@@ -140,7 +140,7 @@ public class App : WebApplicationFactory<Program>, IAsyncLifetime
     }
 
     public Task SetFlagAsync(Person admin, string key, bool on, object[]? rules = null, int rollout = 100) =>
-        admin.PutAsync($"/api/admin/flags/{key}", new { key, isEnabled = on, rollout, rules = rules ?? [] });
+        admin.PutAsync($"/api/v1/admin/flags/{key}", new { key, isEnabled = on, rollout, rules = rules ?? [] });
 }
 
 public record TestCompany(Guid Id, Guid LeadId, Guid MemberId, Person Lead, Person Member);
@@ -152,7 +152,7 @@ public record Person(Guid Id, string Name, string Email, HttpClient Client)
     public async Task<int> StatusOfAsync(string url) => (int)(await Client.GetAsync(url)).StatusCode;
     public Task<HttpResponseMessage> PostAsync(string url, object body) => Client.PostAsJsonAsync(url, body, App.Json);
     public Task<HttpResponseMessage> PutAsync(string url, object body) => Client.PutAsJsonAsync(url, body, App.Json);
-    public Task<HttpResponseMessage> ChangeAsync(object body) => Client.PatchAsJsonAsync("/api/tickets", body, App.Json);
+    public Task<HttpResponseMessage> ChangeAsync(object body) => Client.PatchAsJsonAsync("/api/v1/tickets", body, App.Json);
 
     public async Task MoveAsync(Guid ticket, params TicketStatus[] steps)
     {
@@ -162,7 +162,7 @@ public record Person(Guid Id, string Name, string Email, HttpClient Client)
     public Task<HttpResponseMessage> UploadAsync(Guid ticket, string name, byte[] bytes, bool isInternal = false)
     {
         var form = new MultipartFormDataContent { { new ByteArrayContent(bytes), "file", name }, { new StringContent(isInternal ? "true" : "false"), "isInternal" } };
-        return Client.PostAsync($"/api/tickets/{ticket}/documents", form);
+        return Client.PostAsync($"/api/v1/tickets/{ticket}/documents", form);
     }
 }
 

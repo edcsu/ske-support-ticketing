@@ -24,7 +24,7 @@ export function CustomerPicker({ id, value, onChange, invalid }: {
   const q = useDeferredValue(text.trim());
   const found = useQuery({
     queryKey: [...keys.customers, "pick", q],
-    queryFn: () => get(api.GET("/api/customers", { params: { query: { Q: q || undefined, PageSize: 20 } } })),
+    queryFn: () => get(api.GET("/api/v1/customers", { params: { query: { Q: q || undefined, PageSize: 20 } } })),
     placeholderData: keepPreviousData,
     enabled: open,
   });

@@ -35,7 +35,7 @@ export function DocumentsPanel({ ticketId, isStaff, canAdd = true }: { ticketId:
   const refresh = () => client.invalidateQueries({ queryKey: keys.documents(ticketId) });
 
   const remove = useMutation({
-    mutationFn: (id: string) => get(api.DELETE("/api/documents/{id}", { params: { path: { id } } })),
+    mutationFn: (id: string) => get(api.DELETE("/api/v1/documents/{id}", { params: { path: { id } } })),
     onSuccess: () => {
       setDeleting(null);
       toast({ title: "File deleted", variant: "success" });
@@ -43,7 +43,7 @@ export function DocumentsPanel({ ticketId, isStaff, canAdd = true }: { ticketId:
     onSettled: refresh,
   });
   const save = (doc: DocumentInfo) =>
-    download(`/api/documents/${doc.id}/download`, doc.fileName).catch((error) =>
+    download(`/api/v1/documents/${doc.id}/download`, doc.fileName).catch((error) =>
       toast({ title: "Couldn't download", description: errorText(error), variant: "error" }),
     );
 

@@ -26,7 +26,7 @@ const small = "max-w-none [&_button]:h-9";
 function Rating({ ticketId }: { ticketId: string }) {
   const { data } = useQuery({
     queryKey: keys.rating(ticketId),
-    queryFn: () => get(api.GET("/api/tickets/{id}/rating", { params: { path: { id: ticketId } } })),
+    queryFn: () => get(api.GET("/api/v1/tickets/{id}/rating", { params: { path: { id: ticketId } } })),
   });
   if (!data?.rating) return null;
   return (
@@ -94,12 +94,12 @@ export function SidePanel({ ticket }: { ticket: TicketDetails }) {
   const nameOf = (id: string) => staff.find((s) => s.id === id)?.name ?? "Someone who left";
 
   const watch = useMutation({
-    mutationFn: () => get(watching ? api.DELETE("/api/tickets/{id}/watch", path) : api.PUT("/api/tickets/{id}/watch", path)),
+    mutationFn: () => get(watching ? api.DELETE("/api/v1/tickets/{id}/watch", path) : api.PUT("/api/v1/tickets/{id}/watch", path)),
     onSettled: refresh,
     onError: (error) => toast({ title: "Couldn't change that", description: errorText(error), variant: "error" }),
   });
   const unlink = useMutation({
-    mutationFn: (otherId: string) => get(api.DELETE("/api/tickets/{id}/links/{otherId}", { params: { path: { id: ticket.id, otherId } } })),
+    mutationFn: (otherId: string) => get(api.DELETE("/api/v1/tickets/{id}/links/{otherId}", { params: { path: { id: ticket.id, otherId } } })),
     onSettled: refresh,
     onError: (error) => toast({ title: "Couldn't remove the link", description: errorText(error), variant: "error" }),
   });
@@ -195,11 +195,11 @@ export function SidePanel({ ticket }: { ticket: TicketDetails }) {
       </Panel>
 
       <NumberDialog open={asking === "link"} onClose={() => setAsking(null)} title="Link a ticket" action="Link" description="Type the number of a ticket that goes with this one."
-        run={(otherNumber) => get(api.POST("/api/tickets/{id}/links", { ...path, body: { ticketId: ticket.id, otherNumber } })).then(refresh)} />
+        run={(otherNumber) => get(api.POST("/api/v1/tickets/{id}/links", { ...path, body: { ticketId: ticket.id, otherNumber } })).then(refresh)} />
       <NumberDialog open={asking === "merge"} onClose={() => setAsking(null)} title={`Merge #${ticket.number} into another`} action="Merge"
         description="The replies, notes and files move over, and this ticket closes. You can't undo it. Both must be from the same customer."
         run={async (intoNumber) => {
-          const main = await get(api.POST("/api/tickets/{id}/merge", { ...path, body: { ticketId: ticket.id, intoNumber } }));
+          const main = await get(api.POST("/api/v1/tickets/{id}/merge", { ...path, body: { ticketId: ticket.id, intoNumber } }));
           toast({ title: `Merged into #${main.number}`, variant: "success" });
           await refresh();
         }} />

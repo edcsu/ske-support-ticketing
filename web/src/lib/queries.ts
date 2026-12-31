@@ -4,7 +4,7 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 import { api, get } from "./api";
 import type { paths } from "./api-types";
 
-export type TicketQuery = NonNullable<paths["/api/tickets"]["get"]["parameters"]["query"]>;
+export type TicketQuery = NonNullable<paths["/api/v1/tickets"]["get"]["parameters"]["query"]>;
 
 /** Every cache name in one place, so refreshing the right thing is easy. */
 export const keys = {
@@ -31,10 +31,10 @@ export const keys = {
 /** A backstop for when the live connection drops. */
 const everyMinute = 60_000;
 
-export const useMe = () => useQuery({ queryKey: keys.me, queryFn: () => get(api.GET("/api/auth/me")), staleTime: 300_000 });
+export const useMe = () => useQuery({ queryKey: keys.me, queryFn: () => get(api.GET("/api/v1/auth/me")), staleTime: 300_000 });
 
 export const useFeatures = () =>
-  useQuery({ queryKey: keys.features, queryFn: () => get(api.GET("/api/features")), staleTime: 60_000 });
+  useQuery({ queryKey: keys.features, queryFn: () => get(api.GET("/api/v1/features")), staleTime: 60_000 });
 
 /** Is a feature switched on? Undefined while we don't know yet. */
 export function useFeature(key: string) {
@@ -43,18 +43,18 @@ export function useFeature(key: string) {
 }
 
 export const useStaff = () =>
-  useQuery({ queryKey: keys.staff, queryFn: () => get(api.GET("/api/staff")), staleTime: 60_000 });
+  useQuery({ queryKey: keys.staff, queryFn: () => get(api.GET("/api/v1/staff")), staleTime: 60_000 });
 
 export const useTeams = () =>
-  useQuery({ queryKey: keys.teams, queryFn: () => get(api.GET("/api/staff/teams")), staleTime: 60_000 });
+  useQuery({ queryKey: keys.teams, queryFn: () => get(api.GET("/api/v1/staff/teams")), staleTime: 60_000 });
 
 export const useLookups = () =>
-  useQuery({ queryKey: keys.lookups, queryFn: () => get(api.GET("/api/tickets/lookups")), staleTime: 60_000 });
+  useQuery({ queryKey: keys.lookups, queryFn: () => get(api.GET("/api/v1/tickets/lookups")), staleTime: 60_000 });
 
 export const useTickets = (query: TicketQuery, enabled = true) =>
   useQuery({
     queryKey: keys.ticketList(query),
-    queryFn: () => get(api.GET("/api/tickets", { params: { query } })),
+    queryFn: () => get(api.GET("/api/v1/tickets", { params: { query } })),
     placeholderData: keepPreviousData,
     refetchInterval: everyMinute,
     enabled,
@@ -63,14 +63,14 @@ export const useTickets = (query: TicketQuery, enabled = true) =>
 export const useTicket = (id: string) =>
   useQuery({
     queryKey: keys.ticket(id),
-    queryFn: () => get(api.GET("/api/tickets/{id}", { params: { path: { id } } })),
+    queryFn: () => get(api.GET("/api/v1/tickets/{id}", { params: { path: { id } } })),
     refetchInterval: everyMinute,
   });
 
 export const useDocuments = (ticketId: string) =>
   useQuery({
     queryKey: keys.documents(ticketId),
-    queryFn: () => get(api.GET("/api/tickets/{ticketId}/documents", { params: { path: { ticketId } } })),
+    queryFn: () => get(api.GET("/api/v1/tickets/{ticketId}/documents", { params: { path: { ticketId } } })),
   });
 
 /** Call this after changing tickets, so every list and number catches up. */

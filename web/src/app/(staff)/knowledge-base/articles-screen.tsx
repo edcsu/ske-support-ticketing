@@ -35,7 +35,7 @@ export function ArticlesScreen() {
   const [q, setQ] = useState("");
   const articles = useQuery({
     queryKey: [...keys.articles, "list", q],
-    queryFn: () => get(api.GET("/api/articles", { params: { query: { q: q || undefined } } })),
+    queryFn: () => get(api.GET("/api/v1/articles", { params: { query: { q: q || undefined } } })),
     placeholderData: keepPreviousData,
   });
   return (

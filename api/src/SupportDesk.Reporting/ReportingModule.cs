@@ -28,14 +28,14 @@ public sealed class ReportingModule : IModule
 
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
-        app.MapGet("/api/dashboard", (ISender sender, CancellationToken ct) => sender.Send(new GetDashboardQuery(), ct))
+        app.MapGet("/dashboard", (ISender sender, CancellationToken ct) => sender.Send(new GetDashboardQuery(), ct))
             .WithTags("Reports").RequireAuthorization(Policies.Staff);
 
-        app.MapGet("/api/reports", async (DateTime? from, DateTime? to, ISender sender, CancellationToken ct) =>
+        app.MapGet("/reports", async (DateTime? from, DateTime? to, ISender sender, CancellationToken ct) =>
                 (await sender.Send(new GetReportQuery(from, to), ct)).ToApi())
             .WithTags("Reports").RequireAuthorization(Policies.Manager).Produces<Report>();
 
-        app.MapGet("/api/reports/{name}/export", async (string name, string format, DateTime? from, DateTime? to, ISender sender, IEnumerable<IExportWriter> writers, CancellationToken ct) =>
+        app.MapGet("/reports/{name}/export", async (string name, string format, DateTime? from, DateTime? to, ISender sender, IEnumerable<IExportWriter> writers, CancellationToken ct) =>
             {
                 if (!Enum.TryParse<ReportName>(name, ignoreCase: true, out var which)) return Results.Problem(statusCode: 404, title: "Not found");
                 if (Read(format) is not { } type) return UnknownFormat();
@@ -44,7 +44,7 @@ public sealed class ReportingModule : IModule
             })
             .WithTags("Reports").RequireAuthorization(Policies.Manager).RequireRateLimiting(RateLimits.Exports).WithSecurityHeadersPolicy(HeaderPolicies.Download);
 
-        app.MapGet("/api/tickets/export", async ([AsParameters] TicketFilter filter, string format, ISender sender, IEnumerable<IExportWriter> writers, CancellationToken ct) =>
+        app.MapGet("/tickets/export", async ([AsParameters] TicketFilter filter, string format, ISender sender, IEnumerable<IExportWriter> writers, CancellationToken ct) =>
             {
                 if (Read(format) is not { } type) return UnknownFormat();
                 var count = await sender.Send(new CountTicketsQuery(filter), ct);

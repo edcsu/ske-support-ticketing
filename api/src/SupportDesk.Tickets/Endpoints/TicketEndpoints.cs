@@ -16,10 +16,10 @@ internal static class TicketEndpoints
 {
     public static void Map(IEndpointRouteBuilder app)
     {
-        MapTickets(app.MapGroup("/api/tickets").WithTags("Tickets").RequireAuthorization(Policies.Staff));
-        MapCustomers(app.MapGroup("/api/customers").WithTags("Customers").RequireAuthorization(Policies.Staff));
-        MapPortal(app.MapGroup("/api/portal").WithTags("Portal").RequireAuthorization(Policies.Customer).RequireFeature(Feature.Portal));
-        MapAdmin(app.MapGroup("/api/admin").WithTags("Admin: tickets").RequireAuthorization(Policies.Admin));
+        MapTickets(app.MapGroup("/tickets").WithTags("Tickets").RequireAuthorization(Policies.Staff));
+        MapCustomers(app.MapGroup("/customers").WithTags("Customers").RequireAuthorization(Policies.Staff));
+        MapPortal(app.MapGroup("/portal").WithTags("Portal").RequireAuthorization(Policies.Customer).RequireFeature(Feature.Portal));
+        MapAdmin(app.MapGroup("/admin").WithTags("Admin: tickets").RequireAuthorization(Policies.Admin));
     }
 
     private static void MapTickets(RouteGroupBuilder g)
@@ -31,7 +31,7 @@ internal static class TicketEndpoints
             (await sender.Send(new GetTicketQuery(id), ct)).ToApi()).Produces<TicketDetails>();
 
         g.MapPost("", async (CreateTicketCommand body, ISender sender, CancellationToken ct) =>
-            (await sender.Send(body, ct)).ToApi(x => Results.Created($"/api/tickets/{x.Id}", x))).Produces<NewTicket>(201);
+            (await sender.Send(body, ct)).ToApi(x => Results.Created($"/api/v1/tickets/{x.Id}", x))).Produces<NewTicket>(201);
         g.MapPut("/{id:guid}", async (Guid id, EditTicketCommand body, ISender sender, CancellationToken ct) =>
             (await sender.Send(body with { Id = id }, ct)).ToApi()).Produces(204);
         g.MapPatch("", async (UpdateTicketsCommand body, ISender sender, CancellationToken ct) =>

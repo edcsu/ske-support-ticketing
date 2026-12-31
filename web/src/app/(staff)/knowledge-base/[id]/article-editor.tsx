@@ -23,7 +23,7 @@ const empty = { title: "", summary: "", body: "", topic: "", audience: "Everyone
 export function ArticleEditor({ id }: { id: string | null }) {
   const article = useQuery({
     queryKey: [...keys.articles, "one", id],
-    queryFn: () => get(api.GET("/api/articles/{id}", { params: { path: { id: id! } } })),
+    queryFn: () => get(api.GET("/api/v1/articles/{id}", { params: { path: { id: id! } } })),
     enabled: !!id,
     // Don't swap the text out while someone is typing.
     refetchOnWindowFocus: false,
@@ -45,7 +45,7 @@ function Editor({ id, start }: { id: string | null; start: typeof empty }) {
   const save = useMutation({
     mutationFn: () => {
       const body = { id, ...form };
-      return id ? get(api.PUT("/api/articles/{id}", { params: { path: { id } }, body })) : get(api.POST("/api/articles", { body }));
+      return id ? get(api.PUT("/api/v1/articles/{id}", { params: { path: { id } }, body })) : get(api.POST("/api/v1/articles", { body }));
     },
     onSuccess: (savedId) => {
       toast({ title: form.isPublished ? "Saved and published" : "Draft saved", variant: "success" });
@@ -54,7 +54,7 @@ function Editor({ id, start }: { id: string | null; start: typeof empty }) {
     },
   });
   const remove = useMutation({
-    mutationFn: () => get(api.DELETE("/api/articles/{id}", { params: { path: { id: id! } } })),
+    mutationFn: () => get(api.DELETE("/api/v1/articles/{id}", { params: { path: { id: id! } } })),
     onSuccess: () => {
       client.removeQueries({ queryKey: [...keys.articles, "one", id] });
       client.invalidateQueries({ queryKey: [...keys.articles, "list"] });

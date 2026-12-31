@@ -30,14 +30,14 @@ export function ReplyBox({ ticket }: { ticket: TicketDetails }) {
 
   const articles = useQuery({
     queryKey: [...keys.articles, "public"],
-    queryFn: () => get(api.GET("/api/articles")),
+    queryFn: () => get(api.GET("/api/v1/articles")),
     select: (all) => all.filter((a) => a.isPublished && a.audience === "Everyone"),
     enabled: !!hasArticles,
   });
 
   const send = useMutation({
     mutationFn: () =>
-      get(api.POST("/api/tickets/{id}/replies", {
+      get(api.POST("/api/v1/tickets/{id}/replies", {
         params: { path: { id: ticket.id } },
         body: { ticketId: ticket.id, body: body.trim(), isInternal, mentionedIds: isInternal ? mentionedIds : [] },
       })),

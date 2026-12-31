@@ -9,7 +9,7 @@ export const maxFileSize = 10 * 1024 * 1024;
 export function uploadFile(ticketId: string, file: File, isInternal: boolean, context?: Pick<FileUploadContext, "onProgress" | "signal">) {
   return new Promise<DocumentInfo>((resolve, reject) => {
     const request = new XMLHttpRequest();
-    request.open("POST", `/api/tickets/${ticketId}/documents`);
+    request.open("POST", `/api/v1/tickets/${ticketId}/documents`);
     for (const [name, value] of Object.entries(requestedBy)) request.setRequestHeader(name, value);
     request.responseType = "json";
     request.upload.onprogress = (e) => e.lengthComputable && context?.onProgress((e.loaded / e.total) * 100);

@@ -24,7 +24,7 @@ export function Activity({ ticketId }: { ticketId: string }) {
   const activity = useInfiniteQuery({
     queryKey: keys.activity(ticketId),
     initialPageParam: 1,
-    queryFn: ({ pageParam }) => get(api.GET("/api/tickets/{id}/activity", { params: { path: { id: ticketId }, query: { page: pageParam } } })),
+    queryFn: ({ pageParam }) => get(api.GET("/api/v1/tickets/{id}/activity", { params: { path: { id: ticketId }, query: { page: pageParam } } })),
     getNextPageParam: (last) => (last.page * last.pageSize < last.total ? last.page + 1 : undefined),
   });
 

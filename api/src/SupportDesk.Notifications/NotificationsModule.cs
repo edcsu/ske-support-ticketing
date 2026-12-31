@@ -26,7 +26,7 @@ public sealed class NotificationsModule : IModule
 
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
-        var g = app.MapGroup("/api/notifications").WithTags("Notifications").RequireAuthorization(Policies.Staff);
+        var g = app.MapGroup("/notifications").WithTags("Notifications").RequireAuthorization(Policies.Staff);
 
         g.MapGet("", async Task<AlertList> (NotificationsDbContext db, ICurrentUser user, CancellationToken ct) => new AlertList(
             await db.Alerts.CountAsync(x => x.UserId == user.Id && x.ReadAtUtc == null, ct),

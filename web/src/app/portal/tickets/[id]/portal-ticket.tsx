@@ -17,11 +17,11 @@ import { keys, useFeature } from "@/lib/queries";
 function RatingPanel({ ticketId }: { ticketId: string }) {
   const client = useQueryClient();
   const key = keys.rating(ticketId);
-  const { data } = useQuery({ queryKey: key, queryFn: () => get(api.GET("/api/tickets/{id}/rating", { params: { path: { id: ticketId } } })) });
+  const { data } = useQuery({ queryKey: key, queryFn: () => get(api.GET("/api/v1/tickets/{id}/rating", { params: { path: { id: ticketId } } })) });
   const [stars, setStars] = useState(0);
   const [comment, setComment] = useState("");
   const send = useMutation({
-    mutationFn: () => get(api.POST("/api/portal/tickets/{id}/rating", { params: { path: { id: ticketId } }, body: { ticketId, stars, comment: comment.trim() || null } })),
+    mutationFn: () => get(api.POST("/api/v1/portal/tickets/{id}/rating", { params: { path: { id: ticketId } }, body: { ticketId, stars, comment: comment.trim() || null } })),
     onSettled: () => client.invalidateQueries({ queryKey: key }),
   });
   if (!data) return null;
@@ -49,7 +49,7 @@ function ReplyForm({ ticketId, isResolved }: { ticketId: string; isResolved: boo
   const client = useQueryClient();
   const [body, setBody] = useState("");
   const send = useMutation({
-    mutationFn: () => get(api.POST("/api/portal/tickets/{id}/replies", { params: { path: { id: ticketId } }, body: { body } })),
+    mutationFn: () => get(api.POST("/api/v1/portal/tickets/{id}/replies", { params: { path: { id: ticketId } }, body: { body } })),
     onSuccess: () => {
       setBody("");
       return client.invalidateQueries({ queryKey: keys.portal });
@@ -73,7 +73,7 @@ export function PortalTicketScreen({ id }: { id: string }) {
   const hasRating = useFeature("feedback");
   const ticket = useQuery({
     queryKey: [...keys.portal, "ticket", id],
-    queryFn: () => get(api.GET("/api/portal/tickets/{id}", { params: { path: { id } } })),
+    queryFn: () => get(api.GET("/api/v1/portal/tickets/{id}", { params: { path: { id } } })),
     refetchInterval: 60_000,
   });
   if (ticket.isError) return <Page className="max-w-xl pt-10"><LoadError error={ticket.error} retry={() => ticket.refetch()} /></Page>;

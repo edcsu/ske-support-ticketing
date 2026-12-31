@@ -164,7 +164,7 @@ public sealed class DocumentsModule : IModule
     // Staff and customers share these. The handlers check who may see which ticket.
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
-        var g = app.MapGroup("/api").WithTags("Documents");
+        var g = app.MapGroup("").WithTags("Documents");
         g.MapGet("/tickets/{ticketId:guid}/documents", async (Guid ticketId, ISender sender, CancellationToken ct) =>
             (await sender.Send(new ListDocumentsQuery(ticketId), ct)).ToApi()).Produces<IReadOnlyList<DocumentInfo>>();
 

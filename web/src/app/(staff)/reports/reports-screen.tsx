@@ -83,10 +83,10 @@ export function ReportsScreen() {
 
   const report = useQuery({
     queryKey: [...keys.reports, query],
-    queryFn: () => get(api.GET("/api/reports", { params: { query } })),
+    queryFn: () => get(api.GET("/api/v1/reports", { params: { query } })),
     placeholderData: keepPreviousData,
   });
-  const exportUrl = (name: string) => (format: string) => `/api/reports/${name}/export?${new URLSearchParams({ ...query, format })}`;
+  const exportUrl = (name: string) => (format: string) => `/api/v1/reports/${name}/export?${new URLSearchParams({ ...query, format })}`;
   const data = report.data;
   const days = data && volume(data.days, from, to);
 

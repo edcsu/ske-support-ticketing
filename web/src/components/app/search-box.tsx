@@ -15,17 +15,17 @@ function useSearch(text: string) {
   const enabled = q.length >= 2;
   const tickets = useQuery({
     queryKey: ["search", "tickets", q],
-    queryFn: () => get(api.GET("/api/tickets", { params: { query: { Q: q, pageSize: 6 } } })),
+    queryFn: () => get(api.GET("/api/v1/tickets", { params: { query: { Q: q, pageSize: 6 } } })),
     enabled,
   });
   const people = useQuery({
     queryKey: ["search", "people", q],
-    queryFn: () => get(api.GET("/api/customers", { params: { query: { Q: q, PageSize: 5 } } })),
+    queryFn: () => get(api.GET("/api/v1/customers", { params: { query: { Q: q, PageSize: 5 } } })),
     enabled,
   });
   const articles = useQuery({
     queryKey: ["search", "articles", q],
-    queryFn: () => get(api.GET("/api/articles", { params: { query: { q } } })),
+    queryFn: () => get(api.GET("/api/v1/articles", { params: { query: { q } } })),
     enabled: enabled && !!hasArticles,
   });
   return {

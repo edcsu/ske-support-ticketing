@@ -15,7 +15,7 @@ function SubjectLink({ ticket }: { ticket: TicketRow }) {
   const warmUp = () =>
     client.prefetchQuery({
       queryKey: keys.ticket(ticket.id),
-      queryFn: () => get(api.GET("/api/tickets/{id}", { params: { path: { id: ticket.id } } })),
+      queryFn: () => get(api.GET("/api/v1/tickets/{id}", { params: { path: { id: ticket.id } } })),
       staleTime: 30_000,
     });
   return (

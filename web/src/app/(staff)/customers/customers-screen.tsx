@@ -48,7 +48,7 @@ function CustomerForm({ customer, canSetLead, onDone }: { customer: CustomerRow 
     mutationFn: async () => {
       let companyId = form.companyId === none ? null : form.companyId;
       if (companyId === isNew) {
-        const company = await get(api.POST("/api/customers/companies", { body: { name: form.newCompany.trim() } }));
+        const company = await get(api.POST("/api/v1/customers/companies", { body: { name: form.newCompany.trim() } }));
         companyId = company.id;
         // If the next step fails, don't add the company a second time.
         await client.invalidateQueries({ queryKey: keys.lookups });
@@ -56,8 +56,8 @@ function CustomerForm({ customer, canSetLead, onDone }: { customer: CustomerRow 
       }
       const body = { id: customer?.id ?? null, name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() || null, companyId, isCompanyLead: !!companyId && form.isCompanyLead };
       return customer
-        ? get(api.PUT("/api/customers/{id}", { params: { path: { id: customer.id } }, body }))
-        : get(api.POST("/api/customers", { body }));
+        ? get(api.PUT("/api/v1/customers/{id}", { params: { path: { id: customer.id } }, body }))
+        : get(api.POST("/api/v1/customers", { body }));
     },
     onSuccess: () => {
       toast({ title: customer ? "Customer saved" : "Customer added", variant: "success" });
@@ -116,7 +116,7 @@ export function CustomersScreen() {
   const page = Math.max(1, Number(params.get("page")) || 1);
   const customers = useQuery({
     queryKey: [...keys.customers, "list", q, page],
-    queryFn: () => get(api.GET("/api/customers", { params: { query: { Q: q || undefined, Page: page, PageSize: pageSize } } })),
+    queryFn: () => get(api.GET("/api/v1/customers", { params: { query: { Q: q || undefined, Page: page, PageSize: pageSize } } })),
     placeholderData: keepPreviousData,
   });
   const go = (nextQ: string, nextPage: number) => {
@@ -129,8 +129,8 @@ export function CustomersScreen() {
   const access = useMutation({
     mutationFn: async ({ customer, on }: { customer: CustomerRow; on: boolean }) => {
       const path = { params: { path: { id: customer.id } } };
-      if (on) return { name: customer.name, link: await get(api.POST("/api/customers/{id}/portal-access", path)) };
-      await get(api.DELETE("/api/customers/{id}/portal-access", path));
+      if (on) return { name: customer.name, link: await get(api.POST("/api/v1/customers/{id}/portal-access", path)) };
+      await get(api.DELETE("/api/v1/customers/{id}/portal-access", path));
       return { name: customer.name, link: null };
     },
     onSuccess: ({ name, link }) => {

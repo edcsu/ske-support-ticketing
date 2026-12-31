@@ -110,7 +110,7 @@ public sealed class FeatureFlagsModule : IModule
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
         // The web app uses this to hide menus. The API still checks on every call.
-        app.MapGet("/api/features", async (IFeatureFlagProvider flags, IFlagContextFactory factory, CancellationToken ct) =>
+        app.MapGet("/features", async (IFeatureFlagProvider flags, IFlagContextFactory factory, CancellationToken ct) =>
         {
             var context = await factory.ForCurrentUserAsync(ct);
             var on = new List<string>();
@@ -119,7 +119,7 @@ public sealed class FeatureFlagsModule : IModule
             return on;
         }).WithTags("Features");
 
-        var admin = app.MapGroup("/api/admin/flags").WithTags("Admin: feature flags").RequireAuthorization(Policies.Admin);
+        var admin = app.MapGroup("/admin/flags").WithTags("Admin: feature flags").RequireAuthorization(Policies.Admin);
         admin.MapGet("", (ISender sender, CancellationToken ct) => sender.Send(new ListFlagsQuery(), ct));
         admin.MapPut("/{key}", async (string key, SaveFlagCommand body, ISender sender, CancellationToken ct) =>
             (await sender.Send(body with { Key = key }, ct)).ToApi()).Produces(StatusCodes.Status204NoContent);

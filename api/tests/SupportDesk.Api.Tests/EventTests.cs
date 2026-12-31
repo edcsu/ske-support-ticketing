@@ -88,9 +88,9 @@ public class EventTests(App app)
         });
         await app.DeliverAsync();
 
-        var parked = (await admin.GetAsync("/api/admin/outbox")).GetProperty("parked").EnumerateArray();
+        var parked = (await admin.GetAsync("/api/v1/admin/outbox")).GetProperty("parked").EnumerateArray();
         parked.ShouldContain(x => x.Text("id") == id.ToString() && x.Text("lastError")!.Contains("No.Such.Event"));
-        (await admin.PostAsync($"/api/admin/outbox/{id}/retry", new { })).EnsureSuccessStatusCode();
+        (await admin.PostAsync($"/api/v1/admin/outbox/{id}/retry", new { })).EnsureSuccessStatusCode();
         (await Waiting()).ShouldBe(1);
         await app.UseAsync<PlatformDbContext, int>(db => db.Messages.Where(x => x.Id == id).ExecuteDeleteAsync());
     }
@@ -106,7 +106,7 @@ public class EventTests(App app)
         await job.RunOnceAsync(default);
         await job.RunOnceAsync(default);
         await app.DeliverAsync();
-        var titles = (await owner.GetAsync("/api/notifications")).GetProperty("items").EnumerateArray().Select(x => x.Text("title")!).ToList();
+        var titles = (await owner.GetAsync("/api/v1/notifications")).GetProperty("items").EnumerateArray().Select(x => x.Text("title")!).ToList();
         titles.Count(x => x.Contains("overdue")).ShouldBe(1);
         titles.Count(x => x.Contains("due soon")).ShouldBe(0);
     }
@@ -120,8 +120,8 @@ public class EventTests(App app)
         await using var host = app.WithWebHostBuilder(b => b.ConfigureServices(s => s.AddSingleton<IEmailSender>(mail)));
         var company = await app.CompanyAsync();
         var ticket = await app.TicketAsync(admin, company.MemberId, "Email test");
-        await admin.PostAsync($"/api/tickets/{ticket}/replies", new { body = "SECRET note", isInternal = true });
-        await admin.PostAsync($"/api/tickets/{ticket}/replies", new { body = "We are on it", isInternal = false });
+        await admin.PostAsync($"/api/v1/tickets/{ticket}/replies", new { body = "SECRET note", isInternal = true });
+        await admin.PostAsync($"/api/v1/tickets/{ticket}/replies", new { body = "We are on it", isInternal = false });
 
         while (await host.Services.GetRequiredService<OutboxProcessor>().RunOnceAsync(default) > 0) { }
         await app.SetFlagAsync(admin, "email", false);
@@ -138,8 +138,8 @@ public class EventTests(App app)
         var colleague = await app.SignInAsync(UserRole.Agent);
         var watcher = await app.SignInAsync(UserRole.Agent);
         var ticket = await app.TicketAsync(agent, (await app.CompanyAsync()).MemberId);
-        (await watcher.PutAsync($"/api/tickets/{ticket}/watch", new { })).EnsureSuccessStatusCode();
-        await agent.PostAsync($"/api/tickets/{ticket}/replies", new { body = "Can you look?", isInternal = true, mentionedIds = new[] { colleague.Id } });
+        (await watcher.PutAsync($"/api/v1/tickets/{ticket}/watch", new { })).EnsureSuccessStatusCode();
+        await agent.PostAsync($"/api/v1/tickets/{ticket}/replies", new { body = "Can you look?", isInternal = true, mentionedIds = new[] { colleague.Id } });
         await app.DeliverAsync();
         (await Alerts(colleague)).ShouldBe(1);
         (await Alerts(watcher)).ShouldBe(1);
@@ -160,11 +160,11 @@ public class EventTests(App app)
         await using var leadPage = await ListenAsync(company.Lead);
         await using var outsiderPage = await ListenAsync(outsider.Lead);
 
-        await agent.PostAsync($"/api/tickets/{ticket}/replies", new { body = "Between us", isInternal = true });
+        await agent.PostAsync($"/api/v1/tickets/{ticket}/replies", new { body = "Between us", isInternal = true });
         await app.DeliverAsync();
         await staffPage.WaitForAsync(1);
 
-        await agent.PostAsync($"/api/tickets/{ticket}/replies", new { body = "Hello", isInternal = false });
+        await agent.PostAsync($"/api/v1/tickets/{ticket}/replies", new { body = "Hello", isInternal = false });
         await app.DeliverAsync();
         await staffPage.WaitForAsync(2);
         await leadPage.WaitForAsync(1);
@@ -178,16 +178,16 @@ public class EventTests(App app)
     {
         var manager = await app.SignInAsync(UserRole.Manager);
         var admin = await app.SignInAsync(UserRole.Admin);
-        var team = (await (await admin.PostAsync("/api/admin/teams", new { name = $"Team {Guid.NewGuid():N}" })).ReadAsync()).GetProperty("id").GetGuid();
+        var team = (await (await admin.PostAsync("/api/v1/admin/teams", new { name = $"Team {Guid.NewGuid():N}" })).ReadAsync()).GetProperty("id").GetGuid();
         var people = new[] { await app.SignInAsync(UserRole.Agent), await app.SignInAsync(UserRole.Agent) };
         foreach (var p in people)
-            (await admin.PutAsync($"/api/admin/staff/{p.Id}", new { name = p.Name, email = p.Email, role = "Agent", teamId = team, isActive = true })).EnsureSuccessStatusCode();
+            (await admin.PutAsync($"/api/v1/admin/staff/{p.Id}", new { name = p.Name, email = p.Email, role = "Agent", teamId = team, isActive = true })).EnsureSuccessStatusCode();
         await app.SetFlagAsync(admin, "automation", true);
 
         object Rule(string name, string trigger, object actions) => new { name, isEnabled = true, trigger, position = 1, conditions = new[] { new { field = "Team", values = new[] { team.ToString() } } }, actions };
-        var assign = (await (await manager.PostAsync("/api/rules", Rule("Share out", "Created", new { autoAssign = true, addTags = new[] { "Auto" }, notifyAssignee = false, notifyPeople = Array.Empty<Guid>() }))).ReadAsync()).GetGuid();
+        var assign = (await (await manager.PostAsync("/api/v1/rules", Rule("Share out", "Created", new { autoAssign = true, addTags = new[] { "Auto" }, notifyAssignee = false, notifyPeople = Array.Empty<Guid>() }))).ReadAsync()).GetGuid();
         // On its own, this one would set itself off for ever.
-        var tag = (await (await manager.PostAsync("/api/rules", Rule("Tag changes", "Updated", new { autoAssign = false, setPriority = "High", addTags = new[] { "touched" }, notifyAssignee = false, notifyPeople = Array.Empty<Guid>() }))).ReadAsync()).GetGuid();
+        var tag = (await (await manager.PostAsync("/api/v1/rules", Rule("Tag changes", "Updated", new { autoAssign = false, setPriority = "High", addTags = new[] { "touched" }, notifyAssignee = false, notifyPeople = Array.Empty<Guid>() }))).ReadAsync()).GetGuid();
 
         var customer = (await app.CompanyAsync()).MemberId;
         var tickets = new List<Guid>();
@@ -195,22 +195,22 @@ public class EventTests(App app)
         await app.DeliverAsync();
 
         var details = new List<System.Text.Json.JsonElement>();
-        foreach (var id in tickets) details.Add(await manager.GetAsync($"/api/tickets/{id}"));
+        foreach (var id in tickets) details.Add(await manager.GetAsync($"/api/v1/tickets/{id}"));
         details.GroupBy(x => x.Text("assigneeId")).Select(x => (x.Key, x.Count())).ShouldBe([(people[0].Id.ToString(), 2), (people[1].Id.ToString(), 2)], ignoreOrder: true);
         details.ShouldAllBe(x => x.GetProperty("tags").EnumerateArray().Any(t => t.GetString() == "auto"));
-        (await manager.GetAsync($"/api/rules/{tag}/runs")).GetArrayLength().ShouldBe(0);
+        (await manager.GetAsync($"/api/v1/rules/{tag}/runs")).GetArrayLength().ShouldBe(0);
 
         await manager.MoveAsync(tickets[0], TicketStatus.Open);
         await app.DeliverAsync();
-        (await manager.GetAsync($"/api/rules/{tag}/runs")).GetArrayLength().ShouldBe(1);
-        (await manager.GetAsync($"/api/tickets/{tickets[0]}")).Text("priority").ShouldBe("High");
+        (await manager.GetAsync($"/api/v1/rules/{tag}/runs")).GetArrayLength().ShouldBe(1);
+        (await manager.GetAsync($"/api/v1/tickets/{tickets[0]}")).Text("priority").ShouldBe("High");
 
-        await manager.Client.DeleteAsync($"/api/rules/{assign}");
-        await manager.Client.DeleteAsync($"/api/rules/{tag}");
+        await manager.Client.DeleteAsync($"/api/v1/rules/{assign}");
+        await manager.Client.DeleteAsync($"/api/v1/rules/{tag}");
         await app.SetFlagAsync(admin, "automation", false);
     }
 
-    private static async Task<int> Alerts(Person person) => (await person.GetAsync("/api/notifications")).GetProperty("unread").GetInt32();
+    private static async Task<int> Alerts(Person person) => (await person.GetAsync("/api/v1/notifications")).GetProperty("unread").GetInt32();
 
     private async Task<Listener> ListenAsync(Person person)
     {

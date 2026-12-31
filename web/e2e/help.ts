@@ -19,7 +19,7 @@ async function signIn(browser: Browser, email: string) {
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL(/\/(dashboard|portal)/);
   // Make sure we really are who we said we are.
-  expect((await (await page.request.get("/api/auth/me")).json()).email).toBe(`${email}@example.com`);
+  expect((await (await page.request.get("/api/v1/auth/me")).json()).email).toBe(`${email}@example.com`);
   return page;
 }
 
@@ -32,9 +32,9 @@ export async function choose(page: Page, label: string, option: string) {
 /** Makes a ticket the quick way and gives back its ID. */
 export async function makeTicket(page: Page, subject: string, customer: string) {
   const headers = { "X-Requested-By": "web" };
-  const people = await (await page.request.get(`/api/customers?Q=${encodeURIComponent(customer)}`)).json();
-  const lookups = await (await page.request.get("/api/tickets/lookups")).json();
-  const made = await page.request.post("/api/tickets", {
+  const people = await (await page.request.get(`/api/v1/customers?Q=${encodeURIComponent(customer)}`)).json();
+  const lookups = await (await page.request.get("/api/v1/tickets/lookups")).json();
+  const made = await page.request.post("/api/v1/tickets", {
     headers,
     data: {
       subject, description: "Made by a browser test.", customerId: people.items[0].id, categoryId: lookups.categories[0].id,

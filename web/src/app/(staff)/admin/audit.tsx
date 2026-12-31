@@ -33,7 +33,7 @@ export function AuditSection() {
     To: range ? addDays(range.to, 1).toISOString() : undefined,
     Page: page,
   };
-  const audit = useQuery({ queryKey: ["audit", query], queryFn: () => get(api.GET("/api/admin/audit", { params: { query } })), placeholderData: keepPreviousData });
+  const audit = useQuery({ queryKey: ["audit", query], queryFn: () => get(api.GET("/api/v1/admin/audit", { params: { query } })), placeholderData: keepPreviousData });
 
   const show = (value: unknown) => {
     if (value === null || value === undefined || value === "") return "nothing";

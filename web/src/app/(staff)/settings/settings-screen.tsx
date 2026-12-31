@@ -22,9 +22,9 @@ function EmailChoices() {
   const client = useQueryClient();
   const { toast } = useToast();
   const key = [...keys.alerts, "email"];
-  const choices = useQuery({ queryKey: key, queryFn: () => get(api.GET("/api/notifications/email-choices")) });
+  const choices = useQuery({ queryKey: key, queryFn: () => get(api.GET("/api/v1/notifications/email-choices")) });
   const save = useMutation({
-    mutationFn: (kinds: AlertKind[]) => get(api.PUT("/api/notifications/email-choices", { body: { kinds } })),
+    mutationFn: (kinds: AlertKind[]) => get(api.PUT("/api/v1/notifications/email-choices", { body: { kinds } })),
     onMutate: (kinds) => client.setQueryData(key, kinds),
     onError: (error) => toast({ title: "Couldn't save", description: errorText(error), variant: "error" }),
     onSettled: () => client.invalidateQueries({ queryKey: key }),

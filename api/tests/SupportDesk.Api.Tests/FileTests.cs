@@ -17,16 +17,16 @@ public class FileTests(App app)
         byte[] bytes = [.. "%PDF-1.7\n"u8, .. Enumerable.Range(0, 5000).Select(x => (byte)(x * 7))];
         var id = (await (await agent.UploadAsync(ticket, "Résumé.pdf", bytes)).ReadAsync()).GetProperty("id").GetGuid();
 
-        var download = await agent.Client.GetAsync($"/api/documents/{id}/download");
+        var download = await agent.Client.GetAsync($"/api/v1/documents/{id}/download");
         (await download.Content.ReadAsByteArrayAsync()).ShouldBe(bytes);
         download.Content.Headers.ContentDisposition!.DispositionType.ShouldBe("attachment");
         download.Headers.GetValues("X-Content-Type-Options").ShouldBe(["nosniff"]);
         download.Headers.GetValues("Content-Security-Policy").Single().ShouldContain("sandbox");
 
-        (await other.Client.DeleteAsync($"/api/documents/{id}")).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
-        (await agent.Client.DeleteAsync($"/api/documents/{id}")).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        (await other.Client.DeleteAsync($"/api/v1/documents/{id}")).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+        (await agent.Client.DeleteAsync($"/api/v1/documents/{id}")).StatusCode.ShouldBe(HttpStatusCode.NoContent);
         (await app.UseAsync<DocumentsDbContext, bool>(db => db.Contents.AnyAsync(x => x.DocumentId == id))).ShouldBeFalse();
-        (await agent.StatusOfAsync($"/api/documents/{id}/download")).ShouldBe(404);
+        (await agent.StatusOfAsync($"/api/v1/documents/{id}/download")).ShouldBe(404);
     }
 
     [Fact]
@@ -46,7 +46,7 @@ public class FileTests(App app)
         var company = await app.CompanyAsync();
         await app.TicketAsync(agent, company.MemberId, "Comma, \"quote\" and café");
         await app.TicketAsync(agent, company.MemberId, "=HYPERLINK(\"http://bad\")");
-        var url = $"/api/tickets/export?customerId={company.MemberId}&sort=number&format=";
+        var url = $"/api/v1/tickets/export?customerId={company.MemberId}&sort=number&format=";
 
         var csv = await agent.Client.GetByteArrayAsync(url + "csv");
         csv.Take(3).ShouldBe([0xEF, 0xBB, 0xBF]);
@@ -75,7 +75,7 @@ public class FileTests(App app)
     {
         var manager = await app.SignInAsync(UserRole.Manager);
         foreach (var format in new[] { "csv", "xlsx", "pdf" })
-            (await manager.Client.GetByteArrayAsync($"/api/reports/{name}/export?format={format}")).Length.ShouldBeGreaterThan(20);
+            (await manager.Client.GetByteArrayAsync($"/api/v1/reports/{name}/export?format={format}")).Length.ShouldBeGreaterThan(20);
     }
 
     /// <summary>A small, plain CSV reader, so the test doesn't trust the same library that wrote the file.</summary>

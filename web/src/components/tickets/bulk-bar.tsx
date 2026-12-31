@@ -19,7 +19,7 @@ export function useUpdateTickets() {
   const refresh = useRefreshTickets();
   return useMutation({
     mutationFn: ({ ids, ...change }: { ids: string[] } & Partial<UpdateTickets>) =>
-      get(api.PATCH("/api/tickets", { body: { ...noChange, ...change, ids } })),
+      get(api.PATCH("/api/v1/tickets", { body: { ...noChange, ...change, ids } })),
     onSuccess: ({ changed, problems }) => {
       if (problems.length) {
         toast({

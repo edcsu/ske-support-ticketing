@@ -29,7 +29,7 @@ function useSaveFlag() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: ({ key, isEnabled, rollout, rules }: FlagDetails) =>
-      get(api.PUT("/api/admin/flags/{key}", { params: { path: { key } }, body: { key, isEnabled, rollout, rules } })),
+      get(api.PUT("/api/v1/admin/flags/{key}", { params: { path: { key } }, body: { key, isEnabled, rollout, rules } })),
     onSettled: () => {
       client.invalidateQueries({ queryKey: keys.features });
       // Waiting here keeps the switch where you put it until the fresh list is in.
@@ -77,7 +77,7 @@ function Rules({ flag, onDone }: { flag: FlagDetails; onDone: () => void }) {
 
 export function FlagsSection() {
   const { toast } = useToast();
-  const flags = useQuery({ queryKey: flagsKey, queryFn: () => get(api.GET("/api/admin/flags")) });
+  const flags = useQuery({ queryKey: flagsKey, queryFn: () => get(api.GET("/api/v1/admin/flags")) });
   const save = useSaveFlag();
   const [open, setOpen] = useState<string | null>(null);
   return (

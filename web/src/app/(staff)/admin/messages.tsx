@@ -14,9 +14,9 @@ const key = ["outbox"];
 export function MessagesSection() {
   const client = useQueryClient();
   const { toast } = useToast();
-  const messages = useQuery({ queryKey: key, queryFn: () => get(api.GET("/api/admin/outbox")), refetchInterval: 30_000 });
+  const messages = useQuery({ queryKey: key, queryFn: () => get(api.GET("/api/v1/admin/outbox")), refetchInterval: 30_000 });
   const retry = useMutation({
-    mutationFn: (id: string) => get(api.POST("/api/admin/outbox/{id}/retry", { params: { path: { id } } })),
+    mutationFn: (id: string) => get(api.POST("/api/v1/admin/outbox/{id}/retry", { params: { path: { id } } })),
     onSuccess: () => toast({ title: "Trying again", variant: "success" }),
     onError: (error) => toast({ title: "Couldn't retry", description: errorText(error), variant: "error" }),
     onSettled: () => client.invalidateQueries({ queryKey: key }),

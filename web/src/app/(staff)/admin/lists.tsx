@@ -50,8 +50,8 @@ export function TeamsSection() {
   const teams = useTeams();
   const [form, setForm] = useState<Named | null>(null);
   const save = useSave((t: Named) => (t.id
-    ? get(api.PUT("/api/admin/teams/{id}", { params: { path: { id: t.id } }, body: t }))
-    : get(api.POST("/api/admin/teams", { body: t }))), () => setForm(null));
+    ? get(api.PUT("/api/v1/admin/teams/{id}", { params: { path: { id: t.id } }, body: t }))
+    : get(api.POST("/api/v1/admin/teams", { body: t }))), () => setForm(null));
   const open = (t: Named) => { save.reset(); setForm(t); };
   return (
     <Panel title="Teams" actions={<AddButton onClick={() => open({ id: null, name: "" })}>Add team</AddButton>}>
@@ -74,8 +74,8 @@ export function CategoriesSection() {
   const { data, error, isPending, refetch } = useLookups();
   const [form, setForm] = useState<(Named & { isActive: boolean }) | null>(null);
   const save = useSave((c: Named & { isActive: boolean }) => (c.id
-    ? get(api.PUT("/api/admin/categories/{id}", { params: { path: { id: c.id } }, body: c }))
-    : get(api.POST("/api/admin/categories", { body: c }))), () => setForm(null));
+    ? get(api.PUT("/api/v1/admin/categories/{id}", { params: { path: { id: c.id } }, body: c }))
+    : get(api.POST("/api/v1/admin/categories", { body: c }))), () => setForm(null));
   const open = (c: Named & { isActive: boolean }) => { save.reset(); setForm(c); };
   return (
     <Panel title="Categories" actions={<AddButton onClick={() => open({ id: null, name: "", isActive: true })}>Add category</AddButton>}>
@@ -101,7 +101,7 @@ function SlaForm({ targets }: { targets: SlaInfo[] }) {
   const { toast } = useToast();
   const [hours, setHours] = useState(() => Object.fromEntries(targets.map((t) => [t.priority, String(t.targetMinutes / 60)])));
   const save = useSave(
-    () => get(api.PUT("/api/admin/sla", { body: { targets: priorities.map((priority) => ({ priority, targetMinutes: Math.round(Number(hours[priority]) * 60) })) } })),
+    () => get(api.PUT("/api/v1/admin/sla", { body: { targets: priorities.map((priority) => ({ priority, targetMinutes: Math.round(Number(hours[priority]) * 60) })) } })),
     () => toast({ title: "Targets saved", variant: "success" }),
   );
   return (
@@ -128,7 +128,7 @@ export function TagsSection() {
   const { data, error, refetch } = useLookups();
   const { toast } = useToast();
   const [asking, setAsking] = useState<string | null>(null);
-  const remove = useSave((name: string) => get(api.DELETE("/api/admin/tags/{name}", { params: { path: { name } } })), () => { setAsking(null); toast({ title: "Tag removed", variant: "success" }); });
+  const remove = useSave((name: string) => get(api.DELETE("/api/v1/admin/tags/{name}", { params: { path: { name } } })), () => { setAsking(null); toast({ title: "Tag removed", variant: "success" }); });
   return (
     <Panel title="Tags">
       <p className="mb-4 text-[13px] text-muted-foreground">New tags show up here when someone adds one to a ticket.</p>
@@ -161,9 +161,9 @@ export function SavedRepliesSection() {
   const [form, setForm] = useState<Reply | null>(null);
   const close = () => setForm(null);
   const save = useSave((r: Reply) => (r.id
-    ? get(api.PUT("/api/admin/saved-replies/{id}", { params: { path: { id: r.id } }, body: r }))
-    : get(api.POST("/api/admin/saved-replies", { body: r }))), close);
-  const remove = useSave((id: string) => get(api.DELETE("/api/admin/saved-replies/{id}", { params: { path: { id } } })), close);
+    ? get(api.PUT("/api/v1/admin/saved-replies/{id}", { params: { path: { id: r.id } }, body: r }))
+    : get(api.POST("/api/v1/admin/saved-replies", { body: r }))), close);
+  const remove = useSave((id: string) => get(api.DELETE("/api/v1/admin/saved-replies/{id}", { params: { path: { id } } })), close);
   const open = (r: Reply) => { save.reset(); remove.reset(); setForm(r); };
   const problem = save.error ?? remove.error;
   return (

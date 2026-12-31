@@ -21,13 +21,13 @@ public class AccessTests(App app)
 
         foreach (var ticket in new[] { leadsTicket, otherTicket })
         {
-            (await ours.Member.StatusOfAsync($"/api/portal/tickets/{ticket}")).ShouldBe(404);
-            (await ours.Member.StatusOfAsync($"/api/tickets/{ticket}/documents")).ShouldBe(404);
-            (await ours.Member.PostAsync($"/api/portal/tickets/{ticket}/replies", new { body = "hi" })).StatusCode.ShouldBe(HttpStatusCode.NotFound);
+            (await ours.Member.StatusOfAsync($"/api/v1/portal/tickets/{ticket}")).ShouldBe(404);
+            (await ours.Member.StatusOfAsync($"/api/v1/tickets/{ticket}/documents")).ShouldBe(404);
+            (await ours.Member.PostAsync($"/api/v1/portal/tickets/{ticket}/replies", new { body = "hi" })).StatusCode.ShouldBe(HttpStatusCode.NotFound);
             (await ours.Member.UploadAsync(ticket, "a.txt", "x"u8.ToArray())).StatusCode.ShouldBe(HttpStatusCode.NotFound);
         }
-        (await ours.Member.StatusOfAsync($"/api/documents/{file}/download")).ShouldBe(404);
-        (await ours.Member.GetAsync("/api/portal/tickets?wholeCompany=true")).GetProperty("total").GetInt32().ShouldBe(0);
+        (await ours.Member.StatusOfAsync($"/api/v1/documents/{file}/download")).ShouldBe(404);
+        (await ours.Member.GetAsync("/api/v1/portal/tickets?wholeCompany=true")).GetProperty("total").GetInt32().ShouldBe(0);
     }
 
     [Fact]
@@ -40,16 +40,16 @@ public class AccessTests(App app)
         var membersTicket = await app.TicketAsync(agent, ours.MemberId);
         var outsideTicket = await app.TicketAsync(agent, theirs.MemberId);
 
-        (await ours.Lead.StatusOfAsync($"/api/portal/tickets/{membersTicket}")).ShouldBe(200);
-        (await ours.Lead.PostAsync($"/api/portal/tickets/{membersTicket}/replies", new { body = "Any news?" })).StatusCode.ShouldBe(HttpStatusCode.NoContent);
-        (await ours.Lead.StatusOfAsync($"/api/portal/tickets/{outsideTicket}")).ShouldBe(404);
-        (await ours.Lead.GetAsync("/api/portal/tickets")).GetProperty("total").GetInt32().ShouldBe(0);
-        (await ours.Lead.GetAsync("/api/portal/tickets?wholeCompany=true")).GetProperty("total").GetInt32().ShouldBe(1);
+        (await ours.Lead.StatusOfAsync($"/api/v1/portal/tickets/{membersTicket}")).ShouldBe(200);
+        (await ours.Lead.PostAsync($"/api/v1/portal/tickets/{membersTicket}/replies", new { body = "Any news?" })).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        (await ours.Lead.StatusOfAsync($"/api/v1/portal/tickets/{outsideTicket}")).ShouldBe(404);
+        (await ours.Lead.GetAsync("/api/v1/portal/tickets")).GetProperty("total").GetInt32().ShouldBe(0);
+        (await ours.Lead.GetAsync("/api/v1/portal/tickets?wholeCompany=true")).GetProperty("total").GetInt32().ShouldBe(1);
 
         var change = new { name = "Lead", email = $"{Guid.NewGuid():N}@example.com", phone = (string?)null, companyId = ours.Id, isCompanyLead = false };
-        (await manager.PutAsync($"/api/customers/{ours.LeadId}", change)).EnsureSuccessStatusCode();
-        (await ours.Lead.StatusOfAsync($"/api/portal/tickets/{membersTicket}")).ShouldBe(404);
-        (await ours.Lead.GetAsync("/api/portal/tickets?wholeCompany=true")).GetProperty("total").GetInt32().ShouldBe(0);
+        (await manager.PutAsync($"/api/v1/customers/{ours.LeadId}", change)).EnsureSuccessStatusCode();
+        (await ours.Lead.StatusOfAsync($"/api/v1/portal/tickets/{membersTicket}")).ShouldBe(404);
+        (await ours.Lead.GetAsync("/api/v1/portal/tickets?wholeCompany=true")).GetProperty("total").GetInt32().ShouldBe(0);
     }
 
     [Fact]
@@ -58,34 +58,34 @@ public class AccessTests(App app)
         var agent = await app.SignInAsync(UserRole.Agent);
         var company = await app.CompanyAsync();
         var ticket = await app.TicketAsync(agent, company.MemberId);
-        await agent.PostAsync($"/api/tickets/{ticket}/replies", new { body = "SECRET note", isInternal = true });
-        await agent.PostAsync($"/api/tickets/{ticket}/replies", new { body = "Hello there", isInternal = false });
+        await agent.PostAsync($"/api/v1/tickets/{ticket}/replies", new { body = "SECRET note", isInternal = true });
+        await agent.PostAsync($"/api/v1/tickets/{ticket}/replies", new { body = "Hello there", isInternal = false });
         var file = (await (await agent.UploadAsync(ticket, "secret.txt", "SECRET"u8.ToArray(), isInternal: true)).ReadAsync()).GetProperty("id").GetGuid();
 
-        var seen = JsonSerializer.Serialize(await company.Member.GetAsync($"/api/portal/tickets/{ticket}")) + JsonSerializer.Serialize(await company.Member.GetAsync($"/api/tickets/{ticket}/documents"));
+        var seen = JsonSerializer.Serialize(await company.Member.GetAsync($"/api/v1/portal/tickets/{ticket}")) + JsonSerializer.Serialize(await company.Member.GetAsync($"/api/v1/tickets/{ticket}/documents"));
         seen.ShouldContain("Hello there");
         seen.ShouldNotContain("SECRET");
         seen.ShouldNotContain("secret");
-        (await company.Member.StatusOfAsync($"/api/documents/{file}/download")).ShouldBe(404);
+        (await company.Member.StatusOfAsync($"/api/v1/documents/{file}/download")).ShouldBe(404);
     }
 
     [Theory]
-    [InlineData(UserRole.Agent, "/api/tickets", 200)]
-    [InlineData(UserRole.Agent, "/api/dashboard", 200)]
-    [InlineData(UserRole.Agent, "/api/reports", 403)]
-    [InlineData(UserRole.Agent, "/api/rules", 403)]
-    [InlineData(UserRole.Agent, "/api/admin/flags", 403)]
-    [InlineData(UserRole.Manager, "/api/reports", 200)]
-    [InlineData(UserRole.Manager, "/api/admin/audit", 403)]
-    [InlineData(UserRole.Admin, "/api/admin/audit", 200)]
-    [InlineData(UserRole.Admin, "/api/portal/tickets", 403)]
-    [InlineData(UserRole.Customer, "/api/tickets", 403)]
-    [InlineData(UserRole.Customer, "/api/tickets/export?format=csv", 403)]
-    [InlineData(UserRole.Customer, "/api/customers", 403)]
-    [InlineData(UserRole.Customer, "/api/staff", 403)]
-    [InlineData(UserRole.Customer, "/api/dashboard", 403)]
-    [InlineData(UserRole.Customer, "/api/notifications", 403)]
-    [InlineData(UserRole.Customer, "/api/articles", 403)]
+    [InlineData(UserRole.Agent, "/api/v1/tickets", 200)]
+    [InlineData(UserRole.Agent, "/api/v1/dashboard", 200)]
+    [InlineData(UserRole.Agent, "/api/v1/reports", 403)]
+    [InlineData(UserRole.Agent, "/api/v1/rules", 403)]
+    [InlineData(UserRole.Agent, "/api/v1/admin/flags", 403)]
+    [InlineData(UserRole.Manager, "/api/v1/reports", 200)]
+    [InlineData(UserRole.Manager, "/api/v1/admin/audit", 403)]
+    [InlineData(UserRole.Admin, "/api/v1/admin/audit", 200)]
+    [InlineData(UserRole.Admin, "/api/v1/portal/tickets", 403)]
+    [InlineData(UserRole.Customer, "/api/v1/tickets", 403)]
+    [InlineData(UserRole.Customer, "/api/v1/tickets/export?format=csv", 403)]
+    [InlineData(UserRole.Customer, "/api/v1/customers", 403)]
+    [InlineData(UserRole.Customer, "/api/v1/staff", 403)]
+    [InlineData(UserRole.Customer, "/api/v1/dashboard", 403)]
+    [InlineData(UserRole.Customer, "/api/v1/notifications", 403)]
+    [InlineData(UserRole.Customer, "/api/v1/articles", 403)]
     public async Task Each_role_reaches_only_its_own_pages(UserRole role, string url, int expected)
     {
         var customer = role == UserRole.Customer ? (await app.CompanyAsync()).Member : null;
@@ -95,10 +95,10 @@ public class AccessTests(App app)
     [Fact]
     public async Task Signed_out_people_get_a_401_and_changes_need_our_header()
     {
-        (await app.Browser().GetAsync("/api/tickets")).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
+        (await app.Browser().GetAsync("/api/v1/tickets")).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
         var agent = await app.SignInAsync(UserRole.Agent);
         agent.Client.DefaultRequestHeaders.Remove("X-Requested-By");
-        (await agent.PostAsync("/api/auth/sign-out", new { })).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await agent.PostAsync("/api/v1/auth/sign-out", new { })).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
     }
 
     [Fact]
@@ -106,8 +106,8 @@ public class AccessTests(App app)
     {
         var admin = await app.SignInAsync(UserRole.Admin);
         var agent = await app.SignInAsync(UserRole.Agent);
-        (await admin.PutAsync($"/api/admin/staff/{agent.Id}", new { name = agent.Name, email = agent.Email, role = UserRole.Agent, teamId = (Guid?)null, isActive = false })).EnsureSuccessStatusCode();
-        (await app.Browser().PostAsync("/api/auth/sign-in", System.Net.Http.Json.JsonContent.Create(new { email = agent.Email, password = App.Password, rememberMe = false })))
+        (await admin.PutAsync($"/api/v1/admin/staff/{agent.Id}", new { name = agent.Name, email = agent.Email, role = UserRole.Agent, teamId = (Guid?)null, isActive = false })).EnsureSuccessStatusCode();
+        (await app.Browser().PostAsync("/api/v1/auth/sign-in", System.Net.Http.Json.JsonContent.Create(new { email = agent.Email, password = App.Password, rememberMe = false })))
             .IsSuccessStatusCode.ShouldBeFalse();
     }
 
@@ -116,15 +116,15 @@ public class AccessTests(App app)
     {
         var admin = await app.SignInAsync(UserRole.Admin);
         var email = $"{Guid.NewGuid():N}@example.com";
-        var made = await (await admin.PostAsync("/api/admin/staff", new { name = "New Person", email, role = UserRole.Agent, teamId = (Guid?)null, isActive = true })).ReadAsync();
+        var made = await (await admin.PostAsync("/api/v1/admin/staff", new { name = "New Person", email, role = UserRole.Agent, teamId = (Guid?)null, isActive = true })).ReadAsync();
         var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(new Uri(made.Text("setupUrl")!).Query);
         var visitor = new Person(Guid.Empty, "", "", app.Browser());
         var body = new { userId = query["user"].ToString(), token = query["token"].ToString(), password = "brand-new-password" };
 
-        (await visitor.PostAsync("/api/auth/setup", body)).IsSuccessStatusCode.ShouldBeTrue();
-        (await visitor.PostAsync("/api/auth/setup", body with { password = "someone-elses-password" })).IsSuccessStatusCode.ShouldBeFalse();
-        (await visitor.PostAsync("/api/auth/sign-in", new { email, password = "brand-new-password", rememberMe = false })).IsSuccessStatusCode.ShouldBeTrue();
+        (await visitor.PostAsync("/api/v1/auth/setup", body)).IsSuccessStatusCode.ShouldBeTrue();
+        (await visitor.PostAsync("/api/v1/auth/setup", body with { password = "someone-elses-password" })).IsSuccessStatusCode.ShouldBeFalse();
+        (await visitor.PostAsync("/api/v1/auth/sign-in", new { email, password = "brand-new-password", rememberMe = false })).IsSuccessStatusCode.ShouldBeTrue();
         // The link itself must not be stored anywhere an admin can browse.
-        JsonSerializer.Serialize(await admin.GetAsync("/api/admin/audit")).ShouldNotContain(query["token"].ToString());
+        JsonSerializer.Serialize(await admin.GetAsync("/api/v1/admin/audit")).ShouldNotContain(query["token"].ToString());
     }
 }

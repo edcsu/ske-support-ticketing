@@ -54,7 +54,7 @@ export function RuleEditor({ rule, nextPosition, onDone }: { rule: RuleInfo | nu
         conditions: conditions.map(({ field, values }) => ({ field, values })),
         actions,
       };
-      return rule ? get(api.PUT("/api/rules/{id}", { params: { path: { id: rule.id } }, body })) : get(api.POST("/api/rules", { body }));
+      return rule ? get(api.PUT("/api/v1/rules/{id}", { params: { path: { id: rule.id } }, body })) : get(api.POST("/api/v1/rules", { body }));
     },
     onSuccess: () => {
       toast({ title: "Rule saved", variant: "success" });

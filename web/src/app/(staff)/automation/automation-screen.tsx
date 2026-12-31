@@ -25,7 +25,7 @@ import { actionTexts, conditionText, triggerLabels } from "./rule-text";
 function Runs({ rule }: { rule: RuleInfo }) {
   const runs = useQuery({
     queryKey: [...keys.rules, rule.id, "runs"],
-    queryFn: () => get(api.GET("/api/rules/{id}/runs", { params: { path: { id: rule.id } } })),
+    queryFn: () => get(api.GET("/api/v1/rules/{id}/runs", { params: { path: { id: rule.id } } })),
   });
   if (runs.isError) return <LoadError error={runs.error} retry={() => runs.refetch()} />;
   if (runs.isPending) return <Loading />;
@@ -53,7 +53,7 @@ export function AutomationScreen() {
   const { toast } = useToast();
   const nameOf = useNames();
   const isOn = useFeature("automation");
-  const rules = useQuery({ queryKey: keys.rules, queryFn: () => get(api.GET("/api/rules")), enabled: isOn === true });
+  const rules = useQuery({ queryKey: keys.rules, queryFn: () => get(api.GET("/api/v1/rules")), enabled: isOn === true });
   const [editing, setEditing] = useState<RuleInfo | "new" | null>(null);
   const [history, setHistory] = useState<RuleInfo | null>(null);
   const [deleting, setDeleting] = useState<RuleInfo | null>(null);
@@ -61,7 +61,7 @@ export function AutomationScreen() {
 
   const toggle = useMutation({
     mutationFn: ({ rule, on }: { rule: RuleInfo; on: boolean }) =>
-      get(api.PUT("/api/rules/{id}", {
+      get(api.PUT("/api/v1/rules/{id}", {
         params: { path: { id: rule.id } },
         body: { id: rule.id, name: rule.name, trigger: rule.trigger, conditions: rule.conditions, actions: rule.actions, position: rule.position, isEnabled: on },
       })),
@@ -69,7 +69,7 @@ export function AutomationScreen() {
     onSettled: refresh,
   });
   const remove = useMutation({
-    mutationFn: (id: string) => get(api.DELETE("/api/rules/{id}", { params: { path: { id } } })),
+    mutationFn: (id: string) => get(api.DELETE("/api/v1/rules/{id}", { params: { path: { id } } })),
     onSuccess: () => { setDeleting(null); refresh(); },
   });
 

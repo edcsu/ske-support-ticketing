@@ -62,7 +62,7 @@ public sealed class AutomationModule : IModule
 
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
-        var g = app.MapGroup("/api/rules").WithTags("Automation").RequireAuthorization(Policies.Manager).RequireFeature(Feature.Automation);
+        var g = app.MapGroup("/rules").WithTags("Automation").RequireAuthorization(Policies.Manager).RequireFeature(Feature.Automation);
 
         g.MapGet("", async Task<IReadOnlyList<RuleInfo>> (AutomationDbContext db, CancellationToken ct) =>
             await db.Rules.AsNoTracking().OrderBy(x => x.Position).ThenBy(x => x.CreatedAtUtc).Select(x => new RuleInfo(

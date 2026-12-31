@@ -36,7 +36,7 @@ function PersonForm({ person, onDone }: { person: StaffMember | null; onDone: (l
   const save = useMutation({
     mutationFn: () => {
       const body = { ...form, id: person?.id ?? null, name: form.name.trim(), email: form.email.trim(), teamId: form.teamId === none ? null : form.teamId };
-      return person ? get(api.PUT("/api/admin/staff/{id}", { params: { path: { id: person.id } }, body })) : get(api.POST("/api/admin/staff", { body }));
+      return person ? get(api.PUT("/api/v1/admin/staff/{id}", { params: { path: { id: person.id } }, body })) : get(api.POST("/api/v1/admin/staff", { body }));
     },
     onSuccess: (saved) => {
       client.invalidateQueries({ queryKey: keys.staff });
@@ -71,7 +71,7 @@ export function PeopleSection() {
   const [editing, setEditing] = useState<{ person: StaffMember | null } | null>(null);
   const [link, setLink] = useState<{ name: string; url: string } | null>(null);
   const newLink = useMutation({
-    mutationFn: (person: StaffMember) => get(api.POST("/api/admin/staff/{id}/setup-link", { params: { path: { id: person.id } } })).then((l) => ({ name: person.name, url: l.url })),
+    mutationFn: (person: StaffMember) => get(api.POST("/api/v1/admin/staff/{id}/setup-link", { params: { path: { id: person.id } } })).then((l) => ({ name: person.name, url: l.url })),
     onSuccess: setLink,
     onError: (error) => toast({ title: "Couldn't make a link", description: errorText(error), variant: "error" }),
   });

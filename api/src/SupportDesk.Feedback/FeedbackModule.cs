@@ -98,9 +98,9 @@ public sealed class FeedbackModule : IModule
 
     public void MapEndpoints(IEndpointRouteBuilder app)
     {
-        app.MapGet("/api/tickets/{id:guid}/rating", async (Guid id, ISender sender, CancellationToken ct) => (await sender.Send(new GetRatingQuery(id), ct)).ToApi())
+        app.MapGet("/tickets/{id:guid}/rating", async (Guid id, ISender sender, CancellationToken ct) => (await sender.Send(new GetRatingQuery(id), ct)).ToApi())
             .WithTags("Feedback").RequireFeature(Feature.Feedback).Produces<TicketRating>();
-        app.MapPost("/api/portal/tickets/{id:guid}/rating", async (Guid id, RateTicketCommand body, ISender sender, CancellationToken ct) =>
+        app.MapPost("/portal/tickets/{id:guid}/rating", async (Guid id, RateTicketCommand body, ISender sender, CancellationToken ct) =>
                 (await sender.Send(body with { TicketId = id }, ct)).ToApi())
             .WithTags("Portal").RequireAuthorization(Policies.Customer).RequireFeature(Feature.Portal).RequireFeature(Feature.Feedback).Produces(204);
     }

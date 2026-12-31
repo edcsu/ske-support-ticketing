@@ -12,7 +12,7 @@ export function HelpScreen() {
   const [q, setQ] = useState("");
   const articles = useQuery({
     queryKey: [...keys.portal, "help", q],
-    queryFn: () => get(api.GET("/api/portal/help", { params: { query: { q: q || undefined } } })),
+    queryFn: () => get(api.GET("/api/v1/portal/help", { params: { query: { q: q || undefined } } })),
     placeholderData: keepPreviousData,
   });
   const topics = Map.groupBy(articles.data ?? [], (a) => a.topic);

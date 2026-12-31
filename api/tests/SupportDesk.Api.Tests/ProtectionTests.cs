@@ -22,12 +22,12 @@ public class ProtectionTests(App app)
 
         HttpResponseMessage? blocked = null;
         for (var i = 0; i < 12 && blocked is null; i++)
-            if (await first.Client.GetAsync("/api/staff") is { StatusCode: HttpStatusCode.TooManyRequests } response) blocked = response;
+            if (await first.Client.GetAsync("/api/v1/staff") is { StatusCode: HttpStatusCode.TooManyRequests } response) blocked = response;
 
         blocked.ShouldNotBeNull();
         blocked.Headers.RetryAfter!.Delta!.Value.TotalSeconds.ShouldBeInRange(1, 60);
         blocked.Content.Headers.ContentType!.MediaType.ShouldBe("application/problem+json");
-        (await second.StatusOfAsync("/api/staff")).ShouldBe(200);
+        (await second.StatusOfAsync("/api/v1/staff")).ShouldBe(200);
     }
 
     [Fact]
@@ -37,19 +37,19 @@ public class ProtectionTests(App app)
         var agent = await app.SignInAsync(UserRole.Agent, app: strict);
         var visitor = new Person(Guid.Empty, "", "", app.Browser(strict));
         var codes = new List<int>();
-        for (var i = 0; i < 4; i++) codes.Add((int)(await visitor.PostAsync("/api/auth/sign-in", new { email = "nobody@example.com", password = "wrong", rememberMe = false })).StatusCode);
+        for (var i = 0; i < 4; i++) codes.Add((int)(await visitor.PostAsync("/api/v1/auth/sign-in", new { email = "nobody@example.com", password = "wrong", rememberMe = false })).StatusCode);
         codes.Last().ShouldBe(429);
         codes.Take(3).ShouldNotContain(429);
 
         var exports = new List<int>();
-        for (var i = 0; i < 3; i++) exports.Add(await agent.StatusOfAsync("/api/tickets/export?format=csv&q=nothing-like-this"));
+        for (var i = 0; i < 3; i++) exports.Add(await agent.StatusOfAsync("/api/v1/tickets/export?format=csv&q=nothing-like-this"));
         exports.ShouldBe([200, 200, 429]);
     }
 
     [Fact]
     public async Task Every_response_carries_the_security_headers()
     {
-        foreach (var url in new[] { "/api/tickets", "/no-such-page", "/health" })
+        foreach (var url in new[] { "/api/v1/tickets", "/no-such-page", "/health" })
         {
             var headers = (await app.Browser().GetAsync(url)).Headers;
             headers.GetValues("X-Content-Type-Options").ShouldBe(["nosniff"]);
@@ -67,11 +67,11 @@ public class ProtectionTests(App app)
         try
         {
             await app.SetFlagAsync(admin, "portal", false);
-            (await company.Member.StatusOfAsync("/api/portal/tickets")).ShouldBe(404);
+            (await company.Member.StatusOfAsync("/api/v1/portal/tickets")).ShouldBe(404);
 
             await app.SetFlagAsync(admin, "portal", true, [new { attribute = "Company", values = new[] { company.Id.ToString() }, rollout = 100 }], rollout: 0);
-            (await company.Member.StatusOfAsync("/api/portal/tickets")).ShouldBe(200);
-            (await other.Member.StatusOfAsync("/api/portal/tickets")).ShouldBe(404);
+            (await company.Member.StatusOfAsync("/api/v1/portal/tickets")).ShouldBe(200);
+            (await other.Member.StatusOfAsync("/api/v1/portal/tickets")).ShouldBe(404);
         }
         finally { await app.SetFlagAsync(admin, "portal", true); }
     }
@@ -92,16 +92,16 @@ public class ProtectionTests(App app)
         var customer = (await app.CompanyAsync()).Member;
         var word = $"zebra{Guid.NewGuid():N}"[..12];
         object Article(string title, string audience, bool isPublished) => new { title = $"{title} {word}", summary = "", body = "Text", topic = "General", audience, isPublished };
-        await agent.PostAsync("/api/articles", Article("Open", "Everyone", true));
-        await agent.PostAsync("/api/articles", Article("Draft", "Everyone", false));
-        var secret = (await (await agent.PostAsync("/api/articles", Article("Inside", "Staff", true))).ReadAsync()).GetGuid();
+        await agent.PostAsync("/api/v1/articles", Article("Open", "Everyone", true));
+        await agent.PostAsync("/api/v1/articles", Article("Draft", "Everyone", false));
+        var secret = (await (await agent.PostAsync("/api/v1/articles", Article("Inside", "Staff", true))).ReadAsync()).GetGuid();
 
-        (await agent.GetAsync($"/api/articles?q={word}")).GetArrayLength().ShouldBe(3);
-        (await customer.GetAsync($"/api/portal/help?q={word}")).GetArrayLength().ShouldBe(1);
-        (await customer.GetAsync($"/api/portal/help/suggest?q=my {word} is broken")).GetArrayLength().ShouldBe(1);
-        var slug = (await agent.GetAsync($"/api/articles/{secret}")).Text("slug");
-        (await customer.StatusOfAsync($"/api/portal/help/{slug}")).ShouldBe(404);
-        (await agent.Client.DeleteAsync($"/api/articles/{secret}")).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+        (await agent.GetAsync($"/api/v1/articles?q={word}")).GetArrayLength().ShouldBe(3);
+        (await customer.GetAsync($"/api/v1/portal/help?q={word}")).GetArrayLength().ShouldBe(1);
+        (await customer.GetAsync($"/api/v1/portal/help/suggest?q=my {word} is broken")).GetArrayLength().ShouldBe(1);
+        var slug = (await agent.GetAsync($"/api/v1/articles/{secret}")).Text("slug");
+        (await customer.StatusOfAsync($"/api/v1/portal/help/{slug}")).ShouldBe(404);
+        (await agent.Client.DeleteAsync($"/api/v1/articles/{secret}")).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
     }
 
     [Fact]
@@ -111,7 +111,7 @@ public class ProtectionTests(App app)
         var manager = await app.SignInAsync(UserRole.Manager);
         var company = await app.CompanyAsync();
         var ticket = await app.TicketAsync(agent, company.MemberId, assignee: agent.Id);
-        var url = $"/api/portal/tickets/{ticket}/rating";
+        var url = $"/api/v1/portal/tickets/{ticket}/rating";
         (await company.Member.PostAsync(url, new { stars = 4 })).StatusCode.ShouldBe(HttpStatusCode.UnprocessableEntity);
 
         await agent.MoveAsync(ticket, TicketStatus.Open, TicketStatus.Resolved);
@@ -122,7 +122,7 @@ public class ProtectionTests(App app)
         app.Clock.Advance(TimeSpan.FromMinutes(1));
         var to = Uri.EscapeDataString(app.Clock.GetUtcNow().AddDays(1).ToString("O"));
         var from = Uri.EscapeDataString(DateTimeOffset.UtcNow.AddDays(-1).ToString("O"));
-        var mine = (await manager.GetAsync($"/api/reports?from={from}&to={to}")).GetProperty("agents").EnumerateArray().Single(x => x.Text("agentId") == agent.Id.ToString());
+        var mine = (await manager.GetAsync($"/api/v1/reports?from={from}&to={to}")).GetProperty("agents").EnumerateArray().Single(x => x.Text("agentId") == agent.Id.ToString());
         mine.GetProperty("rating").GetDouble().ShouldBe(4);
         mine.GetProperty("resolved").GetInt32().ShouldBe(1);
     }

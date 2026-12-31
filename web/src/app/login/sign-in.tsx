@@ -21,7 +21,7 @@ export function SignIn({ next }: { next?: string }) {
         description="Sign in to Support Desk."
         minPasswordLength={1}
         onSubmit={async ({ email, password, remember }) => {
-          const me = await get(api.POST("/api/auth/sign-in", { body: { email, password, rememberMe: remember } }));
+          const me = await get(api.POST("/api/v1/auth/sign-in", { body: { email, password, rememberMe: remember } }));
           client.clear();
           client.setQueryData(keys.me, me);
           const home = me.role === "Customer" ? "/portal" : "/dashboard";

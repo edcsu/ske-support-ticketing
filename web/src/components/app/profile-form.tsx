@@ -18,7 +18,7 @@ export function ProfileForm({ me }: { me: Me }) {
   const [currentPassword, setCurrent] = useState("");
   const [newPassword, setNew] = useState("");
   const save = useMutation({
-    mutationFn: () => get(api.PUT("/api/auth/me", { body: { name: name.trim(), currentPassword: currentPassword || null, newPassword: newPassword || null } })),
+    mutationFn: () => get(api.PUT("/api/v1/auth/me", { body: { name: name.trim(), currentPassword: currentPassword || null, newPassword: newPassword || null } })),
     onSuccess: (next) => {
       client.setQueryData(keys.me, next);
       client.invalidateQueries({ queryKey: keys.staff });
