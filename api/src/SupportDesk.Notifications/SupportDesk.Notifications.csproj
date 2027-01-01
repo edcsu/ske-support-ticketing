@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="MailKit" />
+    <InternalsVisibleTo Include="SupportDesk.Unit.Tests" />
+    <InternalsVisibleTo Include="SupportDesk.Api.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SupportDesk.SharedKernel/SupportDesk.SharedKernel.csproj" />
+    <ProjectReference Include="../SupportDesk.Notifications.Contracts/SupportDesk.Notifications.Contracts.csproj" />
+    <ProjectReference Include="../SupportDesk.Tickets.Contracts/SupportDesk.Tickets.Contracts.csproj" />
+    <ProjectReference Include="../SupportDesk.Users.Contracts/SupportDesk.Users.Contracts.csproj" />
+  </ItemGroup>
+</Project>

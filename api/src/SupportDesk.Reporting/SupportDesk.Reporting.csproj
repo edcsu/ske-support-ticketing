@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="NetEscapades.AspNetCore.SecurityHeaders" />
+    <PackageReference Include="NetPdfKit" />
+    <PackageReference Include="SpreadCheetah" />
+    <PackageReference Include="CsvHelper" />
+    <InternalsVisibleTo Include="SupportDesk.Unit.Tests" />
+    <InternalsVisibleTo Include="SupportDesk.Api.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SupportDesk.SharedKernel/SupportDesk.SharedKernel.csproj" />
+    <ProjectReference Include="../SupportDesk.Tickets.Contracts/SupportDesk.Tickets.Contracts.csproj" />
+    <ProjectReference Include="../SupportDesk.Users.Contracts/SupportDesk.Users.Contracts.csproj" />
+    <ProjectReference Include="../SupportDesk.Feedback.Contracts/SupportDesk.Feedback.Contracts.csproj" />
+  </ItemGroup>
+</Project>

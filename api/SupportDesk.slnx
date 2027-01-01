@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SupportDesk.Audit/SupportDesk.Audit.csproj" />
+    <Project Path="src/SupportDesk.Automation/SupportDesk.Automation.csproj" />
+    <Project Path="src/SupportDesk.Documents/SupportDesk.Documents.csproj" />
+    <Project Path="src/SupportDesk.FeatureFlags/SupportDesk.FeatureFlags.csproj" />
+    <Project Path="src/SupportDesk.Feedback.Contracts/SupportDesk.Feedback.Contracts.csproj" />
+    <Project Path="src/SupportDesk.Feedback/SupportDesk.Feedback.csproj" />
+    <Project Path="src/SupportDesk.KnowledgeBase/SupportDesk.KnowledgeBase.csproj" />
+    <Project Path="src/SupportDesk.Notifications.Contracts/SupportDesk.Notifications.Contracts.csproj" />
+    <Project Path="src/SupportDesk.Notifications/SupportDesk.Notifications.csproj" />
+    <Project Path="src/SupportDesk.Reporting/SupportDesk.Reporting.csproj" />
+    <Project Path="src/SupportDesk.SharedKernel/SupportDesk.SharedKernel.csproj" />
+    <Project Path="src/SupportDesk.Tickets.Contracts/SupportDesk.Tickets.Contracts.csproj" />
+    <Project Path="src/SupportDesk.Tickets/SupportDesk.Tickets.csproj" />
+    <Project Path="src/SupportDesk.Users.Contracts/SupportDesk.Users.Contracts.csproj" />
+    <Project Path="src/SupportDesk.Users/SupportDesk.Users.csproj" />
+    <Project Path="src/SupportDesk.Web/SupportDesk.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SupportDesk.Api.Tests/SupportDesk.Api.Tests.csproj" />
+    <Project Path="tests/SupportDesk.Architecture.Tests/SupportDesk.Architecture.Tests.csproj" />
+    <Project Path="tests/SupportDesk.Unit.Tests/SupportDesk.Unit.Tests.csproj" />
+  </Folder>
+</Solution>
